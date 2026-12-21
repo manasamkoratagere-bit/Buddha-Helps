@@ -1,0 +1,1450 @@
+{
+ "about": "Buddha Helps passage library. Each passage is quoted exactly from a public-domain translation. 'tags' are words people might type; 'about' describes the situation in plain modern words (used for meaning matching). Edit freely: add tags, add passages, change 'about'. Passages with topic 'general' are shown when nothing else fits. Passages with topic 'mara' are shown only on the Mara screen.",
+ "passages": [
+  {
+   "id": "vajra32",
+   "text": "The phenomena of life may be likened unto a dream, a phantasm, a bubble, a shadow, the glistening dew, or lightning flash, and thus they ought to be contemplated.",
+   "source": "The Diamond Sutra, ch. XXXII · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "vajra14",
+   "text": "There ought to be cultivated a condition of complete independence of mind.",
+   "source": "The Diamond Sutra, ch. XIV · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "vagra-mind",
+   "text": "A past thought is not perceived, a future thought is not perceived, and the present thought is not perceived.",
+   "source": "The Vajracchedikā (Diamond Sutra) · tr. F. Max Müller, 1894",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "dhp239",
+   "topic": "clutter",
+   "tags": [
+    "clean",
+    "cleaning",
+    "clean up",
+    "tidy",
+    "declutter",
+    "decluttering",
+    "mess",
+    "messy",
+    "clutter",
+    "cluttered",
+    "dirty",
+    "filthy",
+    "organize",
+    "organizing",
+    "little by little"
+   ],
+   "about": "my room or house is messy and dirty; cleaning up slowly, one small step at a time",
+   "text": "Let a wise man blow off the impurities of his self, as a smith blows off the impurities of silver one by one, little by little, and from time to time.",
+   "source": "Dhammapada 239 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_239"
+  },
+  {
+   "id": "dhp241",
+   "topic": "clutter",
+   "tags": [
+    "repair",
+    "broken",
+    "fix",
+    "fixing",
+    "house",
+    "apartment",
+    "maintenance",
+    "chores",
+    "trash",
+    "garbage"
+   ],
+   "about": "my home is falling apart, things need fixing and I keep putting off chores",
+   "text": "The taint of prayers is non-repetition; the taint of houses, non-repair; the taint of the body is sloth; the taint of a watchman, thoughtlessness.",
+   "source": "Dhammapada 241 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_241"
+  },
+  {
+   "id": "dhp200",
+   "topic": "clutter",
+   "tags": [
+    "stuff",
+    "belongings",
+    "possessions",
+    "hoard",
+    "hoarding",
+    "junk",
+    "closet",
+    "clutter",
+    "minimalism",
+    "minimalist"
+   ],
+   "about": "I own too much stuff and my things weigh on me; I want to let go of possessions",
+   "text": "Let us live happily then, though we call nothing our own! We shall be like the bright gods, feeding on happiness!",
+   "source": "Dhammapada 200 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_200"
+  },
+  {
+   "id": "dhp369",
+   "topic": "clutter",
+   "tags": [
+    "empty",
+    "declutter",
+    "too much",
+    "overloaded",
+    "heavy"
+   ],
+   "about": "my life feels too full and heavy, I need to empty things out and lighten the load",
+   "text": "O Bhikshu, empty this boat! if emptied, it will go quickly; having cut off passion and hatred thou wilt go to Nirvana.",
+   "source": "Dhammapada 369 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxv-the-bhikshu-mendicant#pp_369"
+  },
+  {
+   "id": "dhp122",
+   "topic": "clutter",
+   "tags": [
+    "small steps",
+    "pile",
+    "piles",
+    "piling up",
+    "laundry",
+    "dishes",
+    "mess",
+    "messy",
+    "room",
+    "clothes",
+    "chores"
+   ],
+   "about": "everything is piling up, dishes and laundry; small good actions add up drop by drop",
+   "text": "Let no man think lightly of good, saying in his heart, It will not come nigh unto me. Even by the falling of water-drops a water-pot is filled; the wise man becomes full of good, even if he gather it little by little.",
+   "source": "Dhammapada 122 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-ix-evil#pp_122"
+  },
+  {
+   "id": "snp33",
+   "topic": "clutter",
+   "tags": [
+    "cows",
+    "responsibilities",
+    "more stuff"
+   ],
+   "about": "the more things and responsibilities I have, the more cares and worries I carry",
+   "text": "'He who has sons has care with (his) sons,'--so said Bhagavat,--'he who has cows has likewise care with (his) cows; for upadhi (is the cause of) people's cares, but he who has no upadhi has no care.'",
+   "source": "Sutta Nipāta 33, Dhaniyasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_33"
+  },
+  {
+   "id": "dhp214",
+   "topic": "desire",
+   "tags": [
+    "lust",
+    "sex",
+    "sexual",
+    "horny",
+    "porn",
+    "hookup",
+    "hook up",
+    "erotic",
+    "fantasy",
+    "fantasies",
+    "attraction",
+    "body count"
+   ],
+   "about": "lust and sexual desire; I can't stop thinking about sex or someone's body",
+   "text": "From lust comes grief, from lust comes fear; he who is free from lust knows neither grief nor fear.",
+   "source": "Dhammapada 214 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_214"
+  },
+  {
+   "id": "dhp186",
+   "topic": "desire",
+   "tags": [
+    "lust",
+    "wanting",
+    "never enough",
+    "satisfied",
+    "pleasure",
+    "cravings"
+   ],
+   "about": "no matter how much I get, it's never enough; pleasures fade quickly and leave pain",
+   "text": "There is no satisfying lusts, even by a shower of gold pieces; he who knows that lusts have a short taste and cause pain, he is wise;",
+   "source": "Dhammapada 186 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiv-the-buddha-the-awakened#pp_186"
+  },
+  {
+   "id": "dhp347",
+   "topic": "desire",
+   "tags": [
+    "addicted",
+    "addiction",
+    "hooked",
+    "can't stop",
+    "cant stop",
+    "obsessed",
+    "compulsive",
+    "scrolling",
+    "doomscrolling",
+    "gaming",
+    "binge"
+   ],
+   "about": "I'm caught in a habit or addiction I built myself and can't stop, like being stuck in a web",
+   "text": "Those who are slaves to passions, run down with the stream (of desires), as a spider runs down the web which he has made himself; when they have cut this, at last, wise people leave the world free from cares, leaving all affection behind.",
+   "source": "Dhammapada 347 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_347"
+  },
+  {
+   "id": "dhp336",
+   "topic": "desire",
+   "tags": [
+    "craving",
+    "cravings",
+    "urge",
+    "urges",
+    "temptation",
+    "tempted",
+    "relapse",
+    "quit",
+    "quitting"
+   ],
+   "about": "fighting cravings and urges; trying to quit something and stay strong",
+   "text": "He who overcomes this fierce thirst, difficult to be conquered in this world, sufferings fall off from him, like water-drops from a lotus leaf.",
+   "source": "Dhammapada 336 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_336"
+  },
+  {
+   "id": "dhp334",
+   "topic": "desire",
+   "tags": [
+    "restless",
+    "distracted",
+    "jumping",
+    "fomo",
+    "chasing",
+    "shopping",
+    "buy",
+    "buying"
+   ],
+   "about": "restlessly chasing one want after another, shopping, scrolling, jumping from thing to thing",
+   "text": "The thirst of a thoughtless man grows like a creeper; he runs from life to life, like a monkey seeking fruit in the forest.",
+   "source": "Dhammapada 334 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_334"
+  },
+  {
+   "id": "dhp13",
+   "topic": "desire",
+   "tags": [
+    "temptation",
+    "tempted",
+    "weak",
+    "passion",
+    "passions",
+    "impulse",
+    "impulsive"
+   ],
+   "about": "I give in to temptation and impulses because my mind is unguarded",
+   "text": "As rain breaks through an ill-thatched house, passion will break through an unreflecting mind.",
+   "source": "Dhammapada 13 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_13"
+  },
+  {
+   "id": "dhp290",
+   "topic": "desire",
+   "tags": [
+    "instant gratification",
+    "short term",
+    "long term",
+    "sacrifice",
+    "discipline",
+    "delay"
+   ],
+   "about": "choosing long term happiness over a quick small pleasure; self-discipline",
+   "text": "If by leaving a small pleasure one sees a great pleasure, let a wise man leave the small pleasure, and look to the great.",
+   "source": "Dhammapada 290 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxi-miscellaneous#pp_290"
+  },
+  {
+   "id": "dhp215",
+   "topic": "love",
+   "tags": [
+    "love",
+    "in love",
+    "crush",
+    "girlfriend",
+    "boyfriend",
+    "gf",
+    "bf",
+    "partner",
+    "relationship",
+    "romance",
+    "dating",
+    "situationship",
+    "wife",
+    "husband",
+    "marriage",
+    "married"
+   ],
+   "about": "I'm in love or in a relationship and it makes me anxious and afraid of losing them",
+   "text": "From love comes grief, from love comes fear; he who is free from love knows neither grief nor fear.",
+   "source": "Dhammapada 215 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_215"
+  },
+  {
+   "id": "dhp213",
+   "topic": "love",
+   "tags": [
+    "miss",
+    "missing",
+    "attached",
+    "attachment",
+    "clingy",
+    "ex",
+    "breakup",
+    "break up",
+    "broke up",
+    "dumped",
+    "heartbreak",
+    "heartbroken"
+   ],
+   "about": "I miss someone terribly, my breakup or heartbreak hurts, I'm too attached",
+   "text": "From affection comes grief, from affection comes fear; he who is free from affection knows neither grief nor fear.",
+   "source": "Dhammapada 213 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_213"
+  },
+  {
+   "id": "dhp211",
+   "topic": "love",
+   "tags": [
+    "ghosted",
+    "left me",
+    "cheated",
+    "rejected",
+    "rejection",
+    "unrequited"
+   ],
+   "about": "losing someone I loved, being left or rejected by the person I love",
+   "text": "Let, therefore, no man love anything; loss of the beloved is evil. Those who love nothing and hate nothing, have no fetters.",
+   "source": "Dhammapada 211 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_211"
+  },
+  {
+   "id": "dhp204",
+   "topic": "love",
+   "tags": [
+    "trust issues",
+    "jealous",
+    "jealousy",
+    "insecure",
+    "lied",
+    "lying"
+   ],
+   "about": "trust problems in my relationship, jealousy and insecurity",
+   "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
+   "source": "Dhammapada 204 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_204"
+  },
+  {
+   "id": "snp149",
+   "topic": "love",
+   "tags": [
+    "kindness",
+    "goodwill",
+    "compassion",
+    "hate"
+   ],
+   "about": "wanting to love everyone and feel goodwill instead of bitterness",
+   "text": "And let him cultivate goodwill towards all the world, a boundless (friendly) mind, above and below and across, unobstructed, without hatred, without enmity.",
+   "source": "Sutta Nipāta 149, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_149"
+  },
+  {
+   "id": "snp148",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "mom",
+    "mum",
+    "mommy",
+    "mama",
+    "amma",
+    "aai",
+    "maa",
+    "ma",
+    "child",
+    "children",
+    "baby",
+    "kid",
+    "kids",
+    "son",
+    "daughter",
+    "parenting"
+   ],
+   "about": "my mother, a mother's love for her child; caring for my kids",
+   "text": "As a mother at the risk of her life watches over her own child, her only child, so also let every one cultivate a boundless (friendly) mind towards all beings.",
+   "source": "Sutta Nipāta 148, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_148"
+  },
+  {
+   "id": "dhp332",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "mom",
+    "mum",
+    "father",
+    "dad",
+    "daddy",
+    "papa",
+    "appa",
+    "baba",
+    "parents",
+    "parent"
+   ],
+   "about": "my mother and father, my parents",
+   "text": "Pleasant in the world is the state of a mother, pleasant the state of a father, pleasant the state of a Samana, pleasant the state of a Brahmana.",
+   "source": "Dhammapada 332 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_332"
+  },
+  {
+   "id": "snp261",
+   "topic": "family",
+   "tags": [
+    "parents",
+    "mother",
+    "father",
+    "mom",
+    "dad",
+    "wife",
+    "husband",
+    "kids",
+    "children",
+    "family",
+    "home",
+    "household",
+    "job"
+   ],
+   "about": "looking after my parents, my spouse and children, and having a quiet steady job",
+   "text": "Waiting on mother and father, protecting child and wife, and a quiet calling, this is the highest blessing.",
+   "source": "Sutta Nipāta 261, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_261"
+  },
+  {
+   "id": "snp97",
+   "topic": "family",
+   "tags": [
+    "old parents",
+    "aging parents",
+    "elderly",
+    "grandma",
+    "grandpa",
+    "grandmother",
+    "grandfather",
+    "take care",
+    "support",
+    "caregiver",
+    "caregiving"
+   ],
+   "about": "taking care of my aging parents and grandparents",
+   "text": "He who being rich does not support mother or father who are old or past their youth,--that is the cause (of loss) to the losing (man).",
+   "source": "Sutta Nipāta 97, Parâbhavasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_97"
+  },
+  {
+   "id": "dhp109",
+   "topic": "family",
+   "tags": [
+    "grandma",
+    "grandpa",
+    "grandparents",
+    "elders",
+    "respect",
+    "aunt",
+    "uncle",
+    "nani",
+    "dadi",
+    "ajji",
+    "ajja"
+   ],
+   "about": "respecting my grandparents and elders",
+   "text": "He who always greets and constantly reveres the aged, four things will increase to him, viz. life, beauty, happiness, power.",
+   "source": "Dhammapada 109 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_109"
+  },
+  {
+   "id": "snp124",
+   "topic": "family",
+   "tags": [
+    "brother",
+    "sister",
+    "sibling",
+    "siblings",
+    "bro",
+    "sis",
+    "mother-in-law",
+    "in-laws",
+    "in laws",
+    "fight",
+    "fighting",
+    "argue",
+    "arguing"
+   ],
+   "about": "fighting or arguing with my brother, sister, parents or in-laws",
+   "text": "Whosoever strikes or by words annoys mother or father, brother, sister, or mother-in-law, let one know him as an outcast.",
+   "source": "Sutta Nipāta 124, Vasalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_124"
+  },
+  {
+   "id": "snp262",
+   "topic": "family",
+   "tags": [
+    "relatives",
+    "cousins",
+    "family",
+    "extended family",
+    "brother",
+    "sister"
+   ],
+   "about": "helping and protecting my relatives and family members",
+   "text": "Giving alms, living religiously, protecting relatives, blameless deeds, this is the highest blessing.",
+   "source": "Sutta Nipāta 262, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_262"
+  },
+  {
+   "id": "dhp62",
+   "topic": "family",
+   "tags": [
+    "son",
+    "daughter",
+    "kids",
+    "control",
+    "mine",
+    "inheritance",
+    "property",
+    "wealth",
+    "controlling"
+   ],
+   "about": "feeling my children or my family's wealth belong to me; controlling parents",
+   "text": "\"These sons belong to me, and this wealth belongs to me,\" with such thoughts a fool is tormented. He himself does not belong to himself; how much less sons and wealth?",
+   "source": "Dhammapada 62 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-v-the-fool#pp_62"
+  },
+  {
+   "id": "dhp43",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "father",
+    "relatives",
+    "family",
+    "expectations",
+    "pressure",
+    "disappointed"
+   ],
+   "about": "family pressure and expectations; my family can't fix my mind for me",
+   "text": "Not a mother, not a father will do so much, nor any other relative; a well-directed mind will do us greater service.",
+   "source": "Dhammapada 43 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_43"
+  },
+  {
+   "id": "dhp25",
+   "topic": "work",
+   "tags": [
+    "stress",
+    "stressed",
+    "pressure",
+    "overwhelmed",
+    "chaos",
+    "flood",
+    "burnout",
+    "burnt out",
+    "burned out"
+   ],
+   "about": "stress and pressure at work feel like a flood; I need stable ground",
+   "text": "By rousing himself, by earnestness, by restraint and control, the wise man may make for himself an island which no flood can overwhelm.",
+   "source": "Dhammapada 25 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-ii-on-earnestness#pp_25"
+  },
+  {
+   "id": "dhp81",
+   "topic": "work",
+   "tags": [
+    "boss",
+    "manager",
+    "criticism",
+    "criticized",
+    "feedback",
+    "review",
+    "performance review",
+    "praise",
+    "blame",
+    "coworker",
+    "coworkers",
+    "colleague"
+   ],
+   "about": "my boss or coworkers criticize or blame me at work",
+   "text": "As a solid rock is not shaken by the wind, wise people falter not amidst blame and praise.",
+   "source": "Dhammapada 81 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_81"
+  },
+  {
+   "id": "dhp276",
+   "topic": "work",
+   "tags": [
+    "effort",
+    "motivation",
+    "unmotivated",
+    "goals",
+    "career",
+    "sadhana",
+    "practice",
+    "discipline",
+    "routine"
+   ],
+   "about": "I have to make the effort myself; motivation, discipline and daily practice",
+   "text": "You yourself must make an effort. The Tathagatas (Buddhas) are only preachers. The thoughtful who enter the way are freed from the bondage of Mara.",
+   "source": "Dhammapada 276 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xx-the-way#pp_276"
+  },
+  {
+   "id": "dhp313",
+   "topic": "work",
+   "tags": [
+    "procrastinate",
+    "procrastinating",
+    "procrastination",
+    "putting off",
+    "deadline",
+    "deadlines",
+    "task",
+    "tasks",
+    "to do"
+   ],
+   "about": "procrastinating on a deadline; I just need to start the task and do it properly",
+   "text": "If anything is to be done, let a man do it, let him attack it vigorously! A careless pilgrim only scatters the dust of his passions more widely.",
+   "source": "Dhammapada 313 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxii-the-downward-course#pp_313"
+  },
+  {
+   "id": "dhp166",
+   "topic": "work",
+   "tags": [
+    "job",
+    "work",
+    "duty",
+    "responsibility",
+    "comparing",
+    "people pleasing",
+    "priorities"
+   ],
+   "about": "focusing on my own work and duty instead of everyone else's demands",
+   "text": "Let no one forget his own duty for the sake of another's, however great; let a man, after he has discerned his own duty, be always attentive to his duty.",
+   "source": "Dhammapada 166 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xii-self#pp_166"
+  },
+  {
+   "id": "snp267",
+   "topic": "work",
+   "tags": [
+    "job",
+    "work",
+    "layoff",
+    "laid off",
+    "fired",
+    "unemployed",
+    "promotion",
+    "office",
+    "shift",
+    "calm"
+   ],
+   "about": "staying calm when work and life shake me: layoffs, promotions, ups and downs",
+   "text": "He whose mind is not shaken (when he is) touched by the things of the world (lokadhamma), (but remains) free from sorrow, free from defilement, and secure, this is the highest blessing.",
+   "source": "Sutta Nipāta 267, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_267"
+  },
+  {
+   "id": "snp76",
+   "topic": "work",
+   "tags": [
+    "sadhana",
+    "practice",
+    "meditation",
+    "spiritual",
+    "farming",
+    "labour",
+    "labor",
+    "meaningful work",
+    "purpose"
+   ],
+   "about": "my spiritual practice and meaningful work, the inner labour of the mind",
+   "text": "Faith is the seed, penance the rain, understanding my yoke and plough, modesty the pole of the plough, mind the tie, thoughtfulness my ploughshare and goad.",
+   "source": "Sutta Nipāta 76, Kasibhâradvâgasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_76"
+  },
+  {
+   "id": "snp78",
+   "topic": "work",
+   "tags": [
+    "exertion",
+    "hard work",
+    "grind",
+    "hustle",
+    "tired",
+    "keep going",
+    "persevere"
+   ],
+   "about": "keeping going through hard work and exertion without turning back",
+   "text": "Exertion is my beast of burden; carrying (me) to Nibbâna he goes without turning back to the place where having gone one does not grieve.",
+   "source": "Sutta Nipāta 78, Kasibhâradvâgasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_78"
+  },
+  {
+   "id": "dhp168",
+   "topic": "work",
+   "tags": [
+    "lazy",
+    "laziness",
+    "idle",
+    "sleep in",
+    "bed",
+    "wasting time",
+    "unproductive"
+   ],
+   "about": "I feel lazy and idle and waste my days",
+   "text": "Rouse thyself! do not be idle! Follow the law of virtue! The virtuous rests in bliss in this world and in the next.",
+   "source": "Dhammapada 168 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiii-the-world#pp_168"
+  },
+  {
+   "id": "dhp112",
+   "topic": "work",
+   "tags": [
+    "purpose",
+    "meaning",
+    "wasted",
+    "pointless",
+    "weak",
+    "strength"
+   ],
+   "about": "I feel my days are pointless; one strong meaningful day is worth more",
+   "text": "And he who lives a hundred years, idle and weak, a life of one day is better if a man has attained firm strength.",
+   "source": "Dhammapada 112 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_112"
+  },
+  {
+   "id": "dhp282",
+   "topic": "study",
+   "tags": [
+    "study",
+    "studying",
+    "exam",
+    "exams",
+    "test",
+    "tests",
+    "finals",
+    "midterm",
+    "midterms",
+    "grades",
+    "gpa",
+    "class",
+    "classes",
+    "school",
+    "college",
+    "uni",
+    "university",
+    "homework",
+    "assignment",
+    "thesis"
+   ],
+   "about": "studying for exams and assignments; learning grows with steady effort",
+   "text": "Through zeal knowledge is gotten, through lack of zeal knowledge is lost; let a man who knows this double path of gain and loss thus place himself that knowledge may grow.",
+   "source": "Dhammapada 282 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xx-the-way#pp_282"
+  },
+  {
+   "id": "dhp152",
+   "topic": "study",
+   "tags": [
+    "learn",
+    "learning",
+    "skills",
+    "growth",
+    "stuck",
+    "stagnant"
+   ],
+   "about": "I'm not learning or growing, I feel stuck",
+   "text": "A man who has learnt little, grows old like an ox; his flesh grows, but his knowledge does not grow.",
+   "source": "Dhammapada 152 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xi-old-age#pp_152"
+  },
+  {
+   "id": "dhp258",
+   "topic": "study",
+   "tags": [
+    "smart",
+    "stupid",
+    "dumb",
+    "professor",
+    "teacher",
+    "presentation",
+    "speak",
+    "talking"
+   ],
+   "about": "feeling not smart enough; true learning is patience, not talking a lot",
+   "text": "A man is not learned because he talks much; he who is patient, free from hatred and fear, he is called learned.",
+   "source": "Dhammapada 258 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xix-the-just#pp_258"
+  },
+  {
+   "id": "dhp100",
+   "topic": "study",
+   "tags": [
+    "essay",
+    "writing",
+    "paper",
+    "report",
+    "research"
+   ],
+   "about": "writing an essay or paper; one word of sense is better than many",
+   "text": "Even though a speech be a thousand (of words), but made up of senseless words, one word of sense is better, which if a man hears, he becomes quiet.",
+   "source": "Dhammapada 100 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_100"
+  },
+  {
+   "id": "dhp33",
+   "topic": "mind",
+   "tags": [
+    "anxious",
+    "anxiety",
+    "nervous",
+    "shaky",
+    "unsteady"
+   ],
+   "about": "my anxious, shaky, unsteady thoughts",
+   "text": "As a fletcher makes straight his arrow, a wise man makes straight his trembling and unsteady thought, which is difficult to guard, difficult to hold back.",
+   "source": "Dhammapada 33 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_33"
+  },
+  {
+   "id": "dhp35",
+   "topic": "mind",
+   "tags": [
+    "overthinking",
+    "overthink",
+    "racing thoughts",
+    "focus",
+    "can't focus",
+    "cant focus",
+    "adhd",
+    "distracted"
+   ],
+   "about": "my mind races and won't stop overthinking; I can't focus",
+   "text": "It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.",
+   "source": "Dhammapada 35 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_35"
+  },
+  {
+   "id": "dhp39",
+   "topic": "mind",
+   "tags": [
+    "fear",
+    "scared",
+    "afraid",
+    "worried",
+    "worry",
+    "worries",
+    "panic",
+    "dread",
+    "what if"
+   ],
+   "about": "fear and worry about what might happen",
+   "text": "If a man's thoughts are not dissipated, if his mind is not perplexed, if he has ceased to think of good or evil, then there is no fear for him while he is watchful.",
+   "source": "Dhammapada 39 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_39"
+  },
+  {
+   "id": "dhp326",
+   "topic": "mind",
+   "tags": [
+    "wandering",
+    "sleep",
+    "insomnia",
+    "can't sleep",
+    "cant sleep",
+    "3am",
+    "spiral",
+    "spiraling"
+   ],
+   "about": "my mind wanders and spirals at night and I can't sleep",
+   "text": "This mind of mine went formerly wandering about as it liked, as it listed, as it pleased; but I shall now hold it in thoroughly, as the rider who holds the hook holds in the furious elephant.",
+   "source": "Dhammapada 326 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_326"
+  },
+  {
+   "id": "dhp2",
+   "topic": "mind",
+   "tags": [
+    "negative",
+    "negativity",
+    "thinking",
+    "mindset",
+    "positive",
+    "happiness",
+    "happy"
+   ],
+   "about": "stuck in negative thinking; my thoughts shape how I feel",
+   "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.",
+   "source": "Dhammapada 2 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_2"
+  },
+  {
+   "id": "dhp205",
+   "topic": "mind",
+   "tags": [
+    "peace",
+    "quiet",
+    "calm",
+    "noise",
+    "alone time",
+    "solitude",
+    "need a break"
+   ],
+   "about": "I just need peace, quiet and calm away from the noise",
+   "text": "He who has tasted the sweetness of solitude and tranquillity, is free from fear and free from sin, while he tastes the sweetness of drinking in the law.",
+   "source": "Dhammapada 205 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_205"
+  },
+  {
+   "id": "dhp5",
+   "topic": "anger",
+   "tags": [
+    "hate",
+    "hatred",
+    "enemy",
+    "enemies",
+    "revenge",
+    "grudge",
+    "resent",
+    "resentment",
+    "bitter"
+   ],
+   "about": "I hate someone and want revenge; I hold a grudge",
+   "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+   "source": "Dhammapada 5 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_5"
+  },
+  {
+   "id": "dhp222",
+   "topic": "anger",
+   "tags": [
+    "angry",
+    "anger",
+    "mad",
+    "rage",
+    "temper",
+    "pissed",
+    "furious",
+    "snapped",
+    "yelled",
+    "lose my temper"
+   ],
+   "about": "I get angry and lose my temper",
+   "text": "He who holds back rising anger like a rolling chariot, him I call a real driver; other people are but holding the reins.",
+   "source": "Dhammapada 222 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_222"
+  },
+  {
+   "id": "dhp223",
+   "topic": "anger",
+   "tags": [
+    "liar",
+    "lied",
+    "greedy",
+    "mean",
+    "toxic",
+    "rude",
+    "bully",
+    "bullied"
+   ],
+   "about": "someone was mean, greedy or lied to me",
+   "text": "Let a man overcome anger by love, let him overcome evil by good; let him overcome the greedy by liberality, the liar by truth!",
+   "source": "Dhammapada 223 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_223"
+  },
+  {
+   "id": "dhp133",
+   "topic": "anger",
+   "tags": [
+    "argument",
+    "argue",
+    "arguing",
+    "fight",
+    "fighting",
+    "harsh",
+    "insulted",
+    "said something",
+    "shouted"
+   ],
+   "about": "we had a fight and said harsh words to each other",
+   "text": "Do not speak harshly to anybody; those who are spoken to will answer thee in the same way. Angry speech is painful, blows for blows will touch thee.",
+   "source": "Dhammapada 133 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-x-punishment#pp_133"
+  },
+  {
+   "id": "dhp197",
+   "topic": "anger",
+   "tags": [
+    "hate me",
+    "haters",
+    "hated",
+    "drama",
+    "enemies"
+   ],
+   "about": "people hate me or there is drama and hostility around me",
+   "text": "Let us live happily then, not hating those who hate us! among men who hate us let us dwell free from hatred!",
+   "source": "Dhammapada 197 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_197"
+  },
+  {
+   "id": "dhp252",
+   "topic": "anger",
+   "tags": [
+    "roommate",
+    "roommates",
+    "annoying",
+    "judge",
+    "judging",
+    "judgmental",
+    "blame",
+    "their fault"
+   ],
+   "about": "I keep noticing everyone else's faults, like my annoying roommate",
+   "text": "The fault of others is easily perceived, but that of oneself is difficult to perceive; a man winnows his neighbour's faults like chaff, but his own fault he hides, as a cheat hides the bad die from the gambler.",
+   "source": "Dhammapada 252 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_252"
+  },
+  {
+   "id": "snp147",
+   "topic": "anger",
+   "tags": [
+    "betrayed",
+    "betrayal",
+    "deceived",
+    "cheat",
+    "cheated",
+    "backstab"
+   ],
+   "about": "I was deceived or betrayed and I want to wish them harm",
+   "text": "Let no one deceive another, let him not despise (another) in any place, let him not out of anger or resentment wish harm to another.",
+   "source": "Sutta Nipāta 147, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_147"
+  },
+  {
+   "id": "snp593",
+   "topic": "grief",
+   "tags": [
+    "grief",
+    "grieving",
+    "died",
+    "death",
+    "passed away",
+    "passed",
+    "funeral",
+    "lost my",
+    "rip",
+    "miss them",
+    "mourning"
+   ],
+   "about": "grieving someone who died",
+   "text": "He who has drawn out the arrow and is not dependent (on anything) will obtain peace of mind; he who has overcome all sorrow will become free from sorrow, and blessed (nibbuta).",
+   "source": "Sutta Nipāta 593, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_593"
+  },
+  {
+   "id": "snp584",
+   "topic": "grief",
+   "tags": [
+    "crying",
+    "cry",
+    "tears",
+    "sobbing",
+    "sad",
+    "sadness",
+    "heartache"
+   ],
+   "about": "I can't stop crying and grieving",
+   "text": "Not from weeping nor from grieving will any one obtain peace of mind; (on the contrary), the greater his pain will be, and his body will suffer.",
+   "source": "Sutta Nipāta 584, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_584"
+  },
+  {
+   "id": "snp592",
+   "topic": "grief",
+   "tags": [
+    "sorrow",
+    "complaining",
+    "lamenting",
+    "hurt",
+    "wound"
+   ],
+   "about": "carrying sorrow and pain like an arrow stuck in me",
+   "text": "He who seeks his own happiness should draw out his arrow (which is) his lamentation, and complaint, and grief.",
+   "source": "Sutta Nipāta 592, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_592"
+  },
+  {
+   "id": "snp577",
+   "topic": "grief",
+   "tags": [
+    "impermanent",
+    "nothing lasts",
+    "everything ends",
+    "pet",
+    "dog",
+    "cat",
+    "illness"
+   ],
+   "about": "accepting that everything ends, even the lives of those I love",
+   "text": "As all earthen vessels made by the potter end in being broken, so is the life of mortals.",
+   "source": "Sutta Nipāta 577, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_577"
+  },
+  {
+   "id": "dhp151",
+   "topic": "grief",
+   "tags": [
+    "legacy",
+    "memory",
+    "remember",
+    "remembering",
+    "good person"
+   ],
+   "about": "remembering the goodness of someone who is gone",
+   "text": "The brilliant chariots of kings are destroyed, the body also approaches destruction, but the virtue of good people never approaches destruction,--thus do the good say to the good.",
+   "source": "Dhammapada 151 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xi-old-age#pp_151"
+  },
+  {
+   "id": "dhp160",
+   "topic": "self",
+   "tags": [
+    "self worth",
+    "self-worth",
+    "worthless",
+    "not enough",
+    "not good enough",
+    "confidence",
+    "insecure",
+    "validation"
+   ],
+   "about": "I feel not good enough and look to others for validation",
+   "text": "Self is the lord of self, who else could be the lord? With self well subdued, a man finds a lord such as few can find.",
+   "source": "Dhammapada 160 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xii-self#pp_160"
+  },
+  {
+   "id": "dhp365",
+   "topic": "self",
+   "tags": [
+    "jealous",
+    "jealousy",
+    "envy",
+    "envious",
+    "comparing",
+    "compare",
+    "comparison",
+    "instagram",
+    "social media",
+    "everyone else"
+   ],
+   "about": "comparing myself with others on social media and feeling envious",
+   "text": "Let him not despise what he has received, nor ever envy others: a mendicant who envies others does not obtain peace of mind.",
+   "source": "Dhammapada 365 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxv-the-bhikshu-mendicant#pp_365"
+  },
+  {
+   "id": "dhp228",
+   "topic": "self",
+   "tags": [
+    "criticized",
+    "judged",
+    "hate comments",
+    "what people think",
+    "reputation",
+    "embarrassed",
+    "embarrassing"
+   ],
+   "about": "worried what people think of me; feeling judged or criticized",
+   "text": "There never was, there never will be, nor is there now, a man who is always blamed, or a man who is always praised.",
+   "source": "Dhammapada 228 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_228"
+  },
+  {
+   "id": "dhp80",
+   "topic": "self",
+   "tags": [
+    "improve",
+    "glow up",
+    "growth"
+   ],
+   "about": "I want to change and shape myself into a better person",
+   "text": "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.",
+   "source": "Dhammapada 80 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_80"
+  },
+  {
+   "id": "dhp172",
+   "topic": "self",
+   "tags": [
+    "regret",
+    "mistake",
+    "mistakes",
+    "messed up",
+    "screwed up",
+    "past",
+    "guilt",
+    "guilty",
+    "shame",
+    "ashamed",
+    "sober",
+    "sobriety"
+   ],
+   "about": "regret and guilt about my past mistakes; starting over",
+   "text": "He who formerly was reckless and afterwards became sober, brightens up this world, like the moon when freed from clouds.",
+   "source": "Dhammapada 172 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiii-the-world#pp_172"
+  },
+  {
+   "id": "dhp103",
+   "topic": "self",
+   "tags": [
+    "failure",
+    "failed",
+    "fail",
+    "winning",
+    "losing",
+    "win",
+    "lose",
+    "competition",
+    "rejected"
+   ],
+   "about": "I failed or lost; the real victory is over myself",
+   "text": "If one man conquer in battle a thousand times thousand men, and if another conquer himself, he is the greatest of conquerors.",
+   "source": "Dhammapada 103 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_103"
+  },
+  {
+   "id": "dhp50",
+   "topic": "self",
+   "tags": [
+    "drama",
+    "their problem",
+    "focus on myself"
+   ],
+   "about": "stop focusing on what others did wrong and look at my own path",
+   "text": "Not the perversities of others, not their sins of commission or omission, but his own misdeeds and negligences should a sage take notice of.",
+   "source": "Dhammapada 50 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iv-flowers#pp_50"
+  },
+  {
+   "id": "dhp199",
+   "topic": "money",
+   "tags": [
+    "money",
+    "broke",
+    "rent",
+    "bills",
+    "debt",
+    "loan",
+    "loans",
+    "salary",
+    "paycheck",
+    "rich",
+    "poor",
+    "finances",
+    "savings",
+    "greed",
+    "greedy"
+   ],
+   "about": "money worries: rent, bills, debt, and the greed around me",
+   "text": "Let us live happily then, free from greed among the greedy! among men who are greedy let us dwell free from greed!",
+   "source": "Dhammapada 199 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_199"
+  },
+  {
+   "id": "dhp216",
+   "topic": "money",
+   "tags": [
+    "greed",
+    "want more",
+    "materialistic",
+    "luxury",
+    "expensive",
+    "afford"
+   ],
+   "about": "always wanting more money and things",
+   "text": "From greed comes grief, from greed comes fear; he who is free from greed knows neither grief nor fear.",
+   "source": "Dhammapada 216 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_216"
+  },
+  {
+   "id": "dhp198",
+   "topic": "health",
+   "tags": [
+    "sick",
+    "ill",
+    "illness",
+    "health",
+    "hospital",
+    "doctor",
+    "injury",
+    "injured",
+    "covid",
+    "flu"
+   ],
+   "about": "I'm sick or unwell, or worried about my health",
+   "text": "Let us live happily then, free from ailments among the ailing! among men who are ailing let us dwell free from ailments!",
+   "source": "Dhammapada 198 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_198"
+  },
+  {
+   "id": "dhp204h",
+   "topic": "health",
+   "tags": [
+    "health",
+    "healthy",
+    "gym",
+    "fitness",
+    "weight",
+    "diet"
+   ],
+   "about": "my health and body; being content with what I have",
+   "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
+   "source": "Dhammapada 204 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_204"
+  },
+  {
+   "id": "dhp61",
+   "topic": "friends",
+   "tags": [
+    "lonely",
+    "loneliness",
+    "alone",
+    "no friends",
+    "isolated",
+    "left out"
+   ],
+   "about": "I feel lonely and have no one to walk with",
+   "text": "If a traveller does not meet with one who is his better, or his equal, let him firmly keep to his solitary journey; there is no companionship with a fool.",
+   "source": "Dhammapada 61 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-v-the-fool#pp_61"
+  },
+  {
+   "id": "dhp328",
+   "topic": "friends",
+   "tags": [
+    "friend",
+    "friends",
+    "best friend",
+    "bestie",
+    "companion",
+    "company",
+    "friendship"
+   ],
+   "about": "finding a good friend to walk through life with",
+   "text": "If a man find a prudent companion who walks with him, is wise, and lives soberly, he may walk with him, overcoming all dangers, happy, but considerate.",
+   "source": "Dhammapada 328 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_328"
+  },
+  {
+   "id": "dhp78",
+   "topic": "friends",
+   "tags": [
+    "bad friends",
+    "bad influence",
+    "peer pressure",
+    "toxic friends",
+    "wrong crowd"
+   ],
+   "about": "my friends are a bad influence on me",
+   "text": "Do not have evil-doers for friends, do not have low people for friends: have virtuous people for friends, have for friends the best of men.",
+   "source": "Dhammapada 78 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_78"
+  },
+  {
+   "id": "snp254",
+   "topic": "friends",
+   "tags": [
+    "fake friends",
+    "friend",
+    "friendship",
+    "falling out"
+   ],
+   "about": "fake friends who look for my faults; what a true friend is",
+   "text": "He is not a friend who always eagerly suspects a breach and looks out for faults; but he with whom he dwells as a son at the breast (of his mother), he is indeed a friend that cannot be severed (from him) by others.",
+   "source": "Sutta Nipāta 254, Hirisutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_254"
+  },
+  {
+   "id": "dhp82",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Wise people, after they have listened to the laws, become serene, like a deep, smooth, and still lake.",
+   "source": "Dhammapada 82 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_82"
+  },
+  {
+   "id": "dhp183",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Not to commit any sin, to do good, and to purify one's mind, that is the teaching of (all) the Awakened.",
+   "source": "Dhammapada 183 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiv-the-buddha-the-awakened#pp_183"
+  },
+  {
+   "id": "dhp83",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Good people walk on whatever befall, the good do not prattle, longing for pleasure; whether touched by happiness or sorrow wise people never appear elated or depressed.",
+   "source": "Dhammapada 83 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_83"
+  },
+  {
+   "id": "mara-dhp129",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "All men tremble at punishment, all men fear death; remember that you are like unto them, and do not kill, nor cause slaughter.",
+   "source": "Dhammapada 129 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-x-punishment#pp_129"
+  },
+  {
+   "id": "mara-dhp5",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+   "source": "Dhammapada 5 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_5"
+  },
+  {
+   "id": "mara-vajra14",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "…when my limbs and body were rent asunder, had I not been oblivious to such arbitrary ideas as an entity, a being, a living being, or a personality, there would have originated within my mind, feelings of anger and resentment.",
+   "source": "The Diamond Sutra, ch. XIV (the Buddha remembering the Prince of Kalinga) · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623"
+  }
+ ]
+}

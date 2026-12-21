@@ -60,6 +60,7 @@ button,textarea{font:inherit;color:inherit}
 #qt .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--cream);margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #qa{margin:10px 0 0;font-size:13px;color:var(--dim);opacity:0;transition:opacity 1.2s}
+#qa a{color:var(--cream);text-underline-offset:3px}
 #qa.on{opacity:1}
 #qp{margin:4px 0 0;font-size:13px;color:var(--dim);font-style:italic;opacity:0;transition:opacity 1.2s}
 #qp.on{opacity:1}
@@ -105,7 +106,7 @@ button,textarea{font:inherit;color:inherit}
 <button id="snd" class="btn ghost" type="button" aria-pressed="true" title="Background flute music"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:6px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="sndl">Sound on</span></button>
 <script>
 {
-const PM={"seated": ["................................................2332................................................", "...............................................333333...............................................", ".............................................1333333332.............................................", "............................................3333333333333...........................................", "............................................33333333333331..........................................", "..........................................1233333333333333..........................................", "........................................233333323333133323332.......................................", ".......................................33233323333333323333132......................................", "......................................3333333333333333333333331.....................................", ".....................................23233333333333323333333333.....................................", ".....................................3333331ii12333332i113333331....................................", ".....................................32133iiiiiiiiiiiiiiii333332....................................", ".....................................23333iiiiiiii2iiiiiiii33332....................................", ".....................................332323333331231233333233332....................................", "....................................133332i3333332i3333332i33323....................................", "....................................1333322333333323333333i33333....................................", ".....................................33333ii222ii33122332ii33333....................................", ".....................................23323iiiiii131iiiiiii23333.....................................", "......................................33332iiii232i23iiiii33331.....................................", "......................................33333iii113333221ii23333......................................", "......................................133333ii233333331i13333.......................................", ".......................................3323332ii3333iii3332i3.......................................", ".......................................322331233iii1233233323.......................................", ".......................................2332333223333312333332.......................................", "........................................1332332iiiiii233333333321...................................", "....................................233331iiii22iiii221iii32i1333331................................", "................................233332iiiiiiiiiiiiiiiiiiii33iii23223333.............................", "............................133332iiiiiiiiiiiiiiiiiiiiiii233iiii33ii322332..........................", "..........................2332iiiiiiiiiiiiiiiiiiiiiiiiiii333iiii132i33ii3333........................", "........................233iiiiiiiiiiiiiiiiiiiiiiiiiiiii2333iiiii33i23iii32332......................", ".......................331iiiiiiiiiiiiiiiiiiiiiiiiiiiii13233iiiii33i13iii23i232.....................", "......................33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32i33iiiii33ii3iiii3ii132....................", ".....................231iiiiiiiiiiiiiiiiiiiiiiiiiiiiii33i333iiiii33ii31iii32ii33....................", ".....................32iiiiiiiiiiiiiiiiiiiiiiiiiiiii133i3323iiiii33ii32iii32iii31...................", "....................13iiiiiiiiiiiiiiiiiiiiiiiiiiiii232i33i23iiiii33ii32iii32iii33...................", "....................33iiiiiiiii3iiiiiiiiiiiiiiiiii331i33ii33iiiii33ii31iii32iii33...................", "....................33iiiiiiiii31iiiiiiiiiiiiiii133ii33iii33iiiii33ii3iiii31iii33...................", "....................33iiiiiiiii33iiiiiiiiiiiii1332ii33iii233iiiii32i13iiii3iiii33...................", "....................33iiiiiiiiii32iiii23iii13332ii133iii1332iiiii31i23iii13iiii332..................", "....................33iiiiiiiiii2332211233332iiii232iiii3331iiii23ii23iii33iiii333..................", "....................33iiiiiiiiii2322333321iiiii133iiiii3323iiiii33ii33iii33iii23131.................", "....................23iiiiiiiiii32iiiiiiiiiiii332iiiii33i33iiiii33ii33iii32iii33i32.................", "....................23iiiiiiiii13iiiiiiiiiii332iiiii133i233iiiii32ii33ii23iiii32i33.................", "....................23iiiiiiiii33331iiiii2332iiiiii232i2331iiiii3iii32ii33iii33ii33.................", "....................33iiiiiiiii333333333331iiiiii133ii1333iiiii23iii32ii33ii132ii33.................", "....................33iiiiiiiii3233iiiiiiiiiiii1332ii23233iiiii33iii31ii32ii33iii13.................", "....................32iiiiiiii13ii33iiiiiiiii2332iii231i33iiiii31iii3iii3ii231iiii32................", "...................13iiiiiiiii33ii3333222233331iiii33iii32iiiii3iiii3iii3ii33iiiii33................", "...................33iiiiiiiii33ii32i233322iiiiii232iiii31iiiii1iiii3iii3i13iiiiii33................", "...................32iiiiiiiii31ii32iiiiiiiiiii3331iiiii31iiiiiiiiii3ii13i3233331i33................", "...................31iiiiiiii33ii1332iiiiii12333iiiiiii231iiiiiiiiii3ii13333321iii23................", "..................23iiiiiiiii32ii3313333333331iiiiiiiii23iiiiiiiiiii3i1331iiiiiiii23................", "..................33iiiiiiii23iii3iiiiiiiiiiiiiiiiiiiii33iiiiiiiiiii3233333322223223................", ".................13iiiiiiiii33ii232iiiiiiiiiiiiiiiiiiii33iiiiiiiiii13332112333332i23................", ".................33iiiiiiii23ii13232ii333333333333333333332iiiiii13331iiiiiiiiiiii23................", "................13iiiiiiiii33i132ii333333333322222211121233332ii332223331iiiiiiiii23................", "................33iiiiiiii23ii33iiiiii33i1222233333333333322333333331ii2331iiiiiii13................", "...............23iiiiiiii13333333iiiii131iiiiiiiiiiiiiiiiii33331iii2332ii2331iiiiii33...............", "...............32iiiiiiii332iiii333iiii231ii2332222333333333322332iii2331ii2332iiii23...............", "..............23iiiiiiii33iiiiiiii13ii333321332333321iiii222iiii1332iii23331i133332i33..............", "............2333iiiiiii33iiiiiiiiiiiii333333333333333221iiiiii12333332iiii33332ii2333333............", "........23333131iiiiii33iiiiiiiiiiiiiii2333333333321121ii1233333321133333333222iiiiiiii23332........", ".....13332iii23iiiiii23iiiiiiiiiiiiiiiiiiii13333333333333332iii1223322iiii133333333333332i233331....", "....333iiiiii32iiiii13222222222333333333333333333333333331iiiiiiiiiiiiiiiiiii32332iiiiii1iiii12331..", "..233iiiiiii13iiiiii33333323332333333332ii331ii33ii32iiiiiiiiiiiiiiiiii12333333333iiiiiiiiiiiiii232.", ".231iiiiiii232iiiii23iiiiiii23332i1332ii233iii33iii31iiiiiiiiiiiii23333332iiiiiiiiiiiiiiiiiiiiiii23.", ".32iiiiiii23iiiiiii33iii133331ii1332iii232iii33iii23iiiiiiii12333332iiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiiii31i31i32ii3233331iii2333iiii232iii231iii33iii12333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiii23ii32i32ii3331iiii2332iiiii232iii232iii232333321iiii33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "13iiiiiii33133ii23ii32iii13332iiiiii332iii332iiii3332iiiiiiiiii332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23.", ".331iiiii3323iiii2313i133331iiiiii1331iii331iiii23i13iiiii31iiii13332iiiiiiiiiiiiiiiiiiiiiiiiiii132.", "..233iiii233332121231i321iiiiiii1332iii333iiiii231ii232iii132iiiiii23332iiiiiiiiiiiiiiiiiiiiiii133..", "....3331i2332333323iiiiiiiiiiii333iii333iiiiii331iiiii331iii331iiiiiii23331iiiiiiiiiiiiiiiiiii332...", "......2333333333313iiiiiiiii1333123332iiiiii233321iiiii13331i2331iiiiiiii333321iiiiiiiiiiii1333.....", "..........1333333232222233333333332iiiiii13331.12333333322333333332iiiiiiiii23333322222233333.......", "...........3332333333333333322..12333333332..........1222333333333333333333333333333333322..........", "............3333331...................................................112221........................", ".............3333..................................................................................."], "standing": ["..............................1333..........................", "............................23333331........................", "..........................13333333332.......................", ".........................1333333333333......................", ".........................33333333333333.....................", "........................3333333333333332....................", "......................1333333333333333333...................", ".....................133333333333333333333..................", "....................1333332ii22221ii1333333.................", "...................1333333iiiiiiiiiiii333331................", "...................233333112iii31i1221333333................", "...................3333323333322133333333333................", "...................1333332312331323212233333................", "....................133333333323333333223333................", "......................333iiiii233iiiiii3332.................", "......................3331iii233222iiii333..................", "......................2333iii133332iii1332..................", ".......................333iii233333iii333...................", ".......................3333iii2332iii3333...................", ".......................33333211iii2333333...................", ".......................333332333333333333...................", ".......................223322iiiii1i33231...................", ".....................123331231iiii23333333321...............", "..................2333333iiiiiiiiiiii1iii233333321..........", "...............2333333333iiiiiiiiiiiiiiiiiii333333331.......", "............13332ii32333333332iiii12223333333333ii1332......", "...........233iiii33i3323iiii22ii333322iii333333iiii233.....", ".........1331iiiii33i33132iiiiiiiiiiiiiii2323232iiiii133....", ".........33iiiiiii33i33i33iiiiiiiiiiiiii3323333iiiiiii131...", "........33iiiiiiii33i33i33iiiiiiiiiiii233133132iiiiiiii32...", "........33iiiiiiii33i33i1332iiiiii133331133i33ii3iiiiii33...", "..333..23iiiiiiiii33i33ii333333333332ii232i231i33iiiiii33...", "..333313331iiiiiii33i33iii33iiiiiiiii1332i133i33iiiiiii32...", ".33333333233iiiiii33i132ii33iiiiiii2332ii233i33iiiiiiii32...", "i333322333i33iiiii23ii33iii32ii133331iii332i33iiiiiiiii33...", "i333331132ii33iiii23ii33iii33i122iiiii333ii33iiiii21iii33...", ".33333ii33iii33iiii31i132ii132iiiiii333ii233iiii232i32i33...", "..232333332ii232iii32ii33iii33iii1333iii331iiii33i131ii33...", "...132iii231ii332ii33ii33iii33iii1iii2332i231i33i231iii33...", "....133iiiiiiii33ii33ii32iii332223333321332ii33i231133123...", "......333331iii131i33ii32iii3333321ii2332iii13i231331ii23...", ".........331iiii33i32ii3iii233333333331iiiii3313332iiii13...", ".........333iiii23i3ii23iii33i22221iiiiiiiii3333333333i13...", ".........333iiii23i3ii33iii33iiiiiiiiiiiiiii333332iiiiii3...", ".........3331iii3313ii31ii231iiiiiiiiiiiiii2332iiii223223...", ".........3331ii23212ii1iii33iiiiiiiiiiiiiii23iii133322333...", ".........3332i133iiiiiiii33iiiiiiiiiiiiiiii23ii1323333333...", ".........23333331iiiiiii231iiiiiiiiiiiiiiii23ii3332233333...", ".........132331iiiiiiii232iiiiiiiiiiiiiiiii23i2333iii2ii33..", "..........33iiiiiiiiii332iiiiiiiiiiiiiiiiii23i333iiii3ii131.", "..........33iiiiiiii1331iiiiiiiiiiiiiiiiiii13i333iiii331i33.", "..........132iiiiii232iiiiiiiiiiiiiiiiiiiii1323333iiii23323.", "...........331iii133iiiiiiiiiiiiiiiiiiiiiiii333323i1i123323.", "............331iiiiiiiiiiiii32iiiiiiiiiiiiii332323133233333.", "............133332iiiiiiiiii33iiiiiiiiiiiiii3323323333333331", ".............33iiiiiiiiiiiii33iii3iiiiiiiiii33233i33331333..", ".............132iiiiiiiiiiii33ii13iiiiiiiiii33133i23333323..", "..............33iiiiiiiiiiii33ii13iiiiiiiiii33i231i3333333..", "..............33iiiiiiiiiiii32ii13iiiiiiiiii231i32i233331...", "..............332iiiiiiiiiii32ii13iiiiiiiiiii32i33i331......", "..............233iiiiiiiiiii32ii23iiiiiiiiiii32i33i33.......", "...............33iiiiiiiiii23iii23iiiiiiiiiii32i33133.......", "...............33iiiiiiiiii33iii33iiiiiiiiiii32i23332.......", "...............33iiiiiiiiii33iii33iiiiiiiiiii33iii13........", "..............133iiiiiiiii132iii32iiiiiiiiiii13iii33........", "..............133iiiiiiiii33iii13iiiiiiiiiiiiiii1333........", "..............132iiiiiiii231iii33iiiiiiiiiiiiii13132........", "..............132iiiiiiii33iiii32iiiiiiiiiiiiiiiii31........", "...............32iiiiiii231iii131iiiiiiiiiiiiiiii131........", "...............33iiiiiii33iiii33iiiiiiiiiiiiiiiii23.........", "...............33iiiiii33iiii131iiiiiiiiiiiiiiiii23.........", "...............33iiiii331iiii33iiiiiiiiiiiiiiiiii33.........", "...............33iiii331iiii131iiiiiiiiiiiiiiiiii33.........", "..............232iii331iiiii33iiiiiiiiiiiiiiiiiii33.........", "..............33113331iiiii231iiiiiiii13iiiiiiiii33.........", "..............333331iiiiiii33iiii3iiii232iiiiiiii33.........", "..............333iiiiiiiii33iiii23iiiii33iiiiiiii33.........", "..............33iiiiiiiii33iiiii32iiiii131iiiiiii33.........", "..............33iiiiiiii33iiiii33iiiiiii33iiiiiii33.........", "..............33iiiiii133iiiii331iiiii31133iiiiii33.........", ".............231iiii1332iiiii331iiiiii31i133iiiii33.........", ".............33iii1333iiiii133iiiiiiii231ii331iii33.........", ".............3333332iiiii2332iiiiiiiiii331ii332ii33.........", ".............3331iiiii23332iiiiiiiiiiiii331ii233133.........", "............232333333332iiiiiiiiiiiiiiiii232iii2333.........", "............231iiiiiiiiiiiiiiiiiiiiiiiiiii1331iii33.........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiiii332ii33.........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii133233.........", "...........332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii13331........", "...........331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii33.........", "..........333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii331........", "........23233iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii33331......", "......3331131iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23233331...", "...13331ii23iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii231ii13331.", "..133iiiii13iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32iiiii33.", "..231iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32iiiiii32", "...332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii232", "....233332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23333.", ".......1333331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii1333332...", "..........123333321iiiiiiiiiiiiiiiiiiiiiiiiiiii233332.......", "...............233333321iiiiiiiiiiiiiiiiiii13333321.........", "...................233333333321iiiiiiii13333332.............", ".........................2333333333333333321................"], "royal": ["..................33321232..................................................................", "..............333333333333333221............................................................", "........2323333333333333333333333331........................................................", ".....233333333333231333333333333333331......................................................", ".23333333333333333333333333333333333333.....................................................", "231233333333233333333331i2333333333333333...................................................", "2323333333333323333332iiiii22iiiiii233333332................................................", ".33333333333333333333iiii3333123iiiii133333332..............................................", "..3333333332333313333iii2333ii33iiiiiiii333333331...........................................", "..2333333233333333333iii2331i133iiiiiiiiii333ii3331.........................................", "..2333333333333333333i22i3331331iiiiiiiiiii1332ii33.........................................", "...233332322332333332i33ii3333ii1331i23iiiii1333333.........................................", "....2333333333333332iiii2332233112333331iiii33313333332211..................................", ".....3333333333333iiii33333333331233333332ii233i3i33333333333333321.........................", "......33333333333iiii3333i131ii3333331332iiii3233i3333333333iii1233331......................", "......33333333233iiii333ii332iii22233333iiii1313i13i13333223331iiii13332....................", ".......13333333331iii332i333iiiiii2311iiiii13312i32iii3333311333iiiiii2331..................", "........333333333333212i332iiiiiiiiiiiii12333i23i3ii21i332332i2331iiiiii333.................", "..........33333333233333321iiiiiiiiiiiii333i233iiii331ii332333ii331iiiiii133................", "...........23333333323333333321iiiii13333i3331iii1331iiii3322331i331iiiiii231...............", "...............233333333333i23333333331i3331iiii333iiiiiii331i332i331iiiiii33...............", "..................33333333333333333332iiiiiiii1331iiiiiiii3331i333i33iiiiii23...............", "....................133333333223333333iiiiiii233iiiiiiiii232331i133133iiiiii3...............", "...................1331iiiii1133333333333333332iiiiiiiii232ii331i133133iiiii31..............", "..................132i11iiii233233333333iiii23iiiiiiiii133iiii331ii33131iiii32..............", "..................33ii2333333213332333331iiii1iiiiiiiii33iiiiii331ii33iiiii132..............", "..................3323331iiii2333332333331iii1iiiiiiii332iiiiiii331i133iiii231..............", "..................33312333332iii2333333333iii33iiiiii133iiiiiiii133ii231iii232..............", "..................333332i123331iii2333333332ii331iiii33iiiiiiiiii133ii33iii132..............", "..................3332iiiiiii333iiiiiiiiii233ii233ii331iiiiiiiiiii232ii32ii132..............", "..................333iiiiiiiii13331iiiiiiiii331iiii232iiiiiiiiiiiii33ii12ii232..............", "..................331iiiiiiiiiii13332iiiiiiii333iii33iiiiiiiiiiiiii132iiiii231..............", "..................33iiiiiiiiiiiiii1332iiiiiiii1331231iiiiiiiiiiiiiii33i23ii33...............", ".................133iiiiiiiiiiiiiii3331iiiiiiiii3333iiiiiiiiiiiiiii233i131i33...............", ".................233iiiiiiiiiiiiii233331iiiiiiiii232iiiiiiiiiiiiii23332i32i33...............", ".................233iiiiiiiiiiiiii3333331iiiiiiiiiiiiiiiiiiiiiiii233i33i33232...............", ".................233iiiiiiiiiiiii332333331iiiiiiiiiiiiiiiiiiiiii332ii33i3333................", ".................133iiiiiiiiiii13313331333iiiiiiiiiiiiiiiiiiiii332ii13313233................", "..................33iiiiiiiiii23313333i3333iiiiiiiiiiiiiiiiii1331iii33133231................", "..................33iiiiiiii2332133133i233331iiiiiiiiiiiiiii3333333332i3333.................", "..................33iiiiii2332i332i33ii3333332iiiiiiiiiiiii332123321ii33133.................", "..................33iiii1332i3331i331ii33333233iiiiiiiiii13331iiiiii2331i32.................", "..................33iiiiii2333ii1331iii33333i233iiiiiiii23312333223331iii33.................", "..................131iii2331iii233iiii1333333i1332iiii1332iiiiiiiiiiiiiii33.................", "...................33iiiiiiii1332iiiii3333333iii233333331iiiiiiiiiiiiiiii231................", "...................33iiiiii1333iiiiii332333333iiii1232iiiiiiiiiiiiiiiiiiii33................", "...................23iiii1332iiiiiii332i3333331iiiiiiiiiiiiiiiiiiiiiiiiiii33................", "....................32iii1iiiiiiii1331ii33333331iiiiiiiiiiiiiiiiiiiiiiiiii133...............", "....................33iiiiiiiiii1333iiii323331331iiiiiiiiiiiiiiiiiiiiiiiiii33...............", "....................23iiiiiiii2332iiiii2323333i332iiiiiiiiiiiiiiiiiiiiiiiii133..............", ".....................32iiii13332iiiiiii33i33233i2332iiiiiiiiiiiiiiiiiiiiiiii331.............", ".....................32iii121iiiiiiiiii33i132233ii23331iiiiiiiiiiiiiiiiiiiiii33.............", ".....................33iiiiiii12333333332ii33i1331ii133332iiiiiiiiiiiiiiiiiii331............", ".....................13333333333321iii33iii132ii3331iii13333332iiiiiiiiiiiiiii33............", ".......................13321iiiiiiiiii33iiii232ii133321iiiii222iiiiiiiiiiiiiii231...........", ".........................33iiiiiiiiiii33iiiii2331iii23333333331iiiiiiiiiiiiiiii33...........", ".........................232iiiiiiiiii33iiiiiii12iiiiiii122221iiiiiiiiiiiiiiiii232..........", "..........................33iiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiiiiiii122333333iiii331.........", "..........................331iiiiiiiii33iiiiiiiiiiiiiii122213333333333322221iiiii33.........", "..........................232iiiiiiiii33iiiiiiii223333333333333332222333332ii1iii133........", "...........................33iiiiiiii232i122333333321i11iiiiiiiiiiiiiiiii23332331i232.......", "...........................33iiiiiiii333333321iiiiiiiiiiiiiiiiiiiiiiiiiiiiii233233133.......", "..........................233iiiiiiii333333321iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32333233......", ".........................33332iiiiiii3333333333333333322333333333333331iiiiiiiii233333......", "......................23332332iiiiii13133233333332233333333322222111iiiiiiiiiiiii333333.....", "....................2333322333iiiiii33i133133322333332iiiiiiiiiiiiiiiiiiiiiiiiiiii33333.....", "..............2333333233123233iiiiii33iii332i3332ii2333333321iiiiiiiiiiii123iiiiiii33333....", "......13333323321iiii332i33233iiiiii33iiii2331i2333iiiii12333333333333333321iiiiiiii33331...", ".....233222232iiiii1332i33i333iiiiii331iiiii3331i23332iiiiiiiiiiiiiiiiiiiiiiiiiiiiii13333...", ".....1333321iiiiii233ii3312333iiiiii233iiiiiii3333ii33332iiiiiiiiiiiiiiiiiiiiiiiiiiii23333..", ".......12333333333333333113232iiiiiii331iiiiiiiiiiiiii1333332iiiiii1iiiiiiiiiiiiiiiii333232.", "..............221112223333333iiiiiiii133iiiiiiiiiiiiiiiii12333333333iiiiiiiiiiiiiiii1333i332", "........................2333iiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiii111iiiiiiiiiiiiiiiiii3333ii33", ".....................13332iiiiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii3333ii133", "...................23332iiiiiiiiiiii133333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23333333333.", "..................3331iiiiiiiiiiii2333.22333333333333332221iiii11iiiiii1223333333321.111....", "................2333313211iiiiiii133.............12223333333333333333333333322..............", "................3332333332i3iiiii331........................................................", "................13333133i133iii2331.........................................................", ".................233333333332i331...........................................................", "..................13333333333232............................................................", "......................123333331............................................................."], "reclining": ["................................................233333333333321...........................................................................................................", ".......................112223332............2333321iiiiiiii1223333333221......................122222221...................................................................", "....................23333333333333322112213331iii22iiiiiiiiiiiiiiiii22333333333333323333333333332222233333333322..........................................................", "...................233333333333333333333332iiiiii23333321iiiiiiiiiiiiiiiiiiiiii122222211iiiiiiiiiiiiiiiiiiiii22333333333221...............................................", "................333333332ii3333iii2333332iiiiiiiiiiiii123333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii12333333333221.....................................", "...............333333333iii3313iii12i323iiiiiiiiiiii2321iiii1233333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333222111...12333333333.......", ".............333333333333i13333213333232iiiiiiiiiiiii22333333221iii1233333333221iiiiiiiiiiiiiiii1iiii33333333333332221iiiiiiiiiiiiiiiiiiiiiii1222333333333221iii33333.....", "............1333333333333i23233333333323iiiiiiiiiiiiiiiiiiii123333333221iii122333333333333333333333iiiiiiiiiiiiii1222333333333332221iiiiiiiiiiiiiiiiiiiiiiiiiiii333232....", "..........231233333333331ii3333i12131333iiiiiiiiiiiiiiiiiiiiiiiiiiii12233333333222111iiiiiiiiiiiii32iiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333322211iiiiiiiiiiii1i1233....", "........1331...133333333iii3333iiii233331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122333333333333333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333iiiiii233323....", ".....13333.........3333333233323333333331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23....", "....332i333.........333333333333333333323iiiiiiiiiiiiiiiiii231iiiiiii131iiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii132iiiiiiiiiiiiii233333323....", "....33ii1332..........133333333332......331iiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiii1332iiiiiii33333222223331111iii2331iiiiii1331iiiiii1332iiiiiiiiiiiiiiiiiii33....", "....33iii132.............................331iiiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiiii332iiiiii12332222222333333333333333333333333333333333333332222iiiiiiiii32....", "....33iiii32..............................233iiiiiiiiiiiiiiiiiii232iiiiiii133iiiiiii133iiiiiiii331iiiiiii332iiiiiii232iiiiiii232iiiiiii133iiiiii11332222221iiiiiiii33.....", "....33iiii132.........................232...3332iiiiiiiiiiiiiiiiii331iiiiiii231iiiiiii232iiiiiii132iiiiiii133iiiiiiii33iiiiiiii331iiiiiii232iiiiiii232iiiiiiiiiiii131.....", "....33iiiii1331....................13333......133331iiiiiiiiiiiiiii232iiiiiii132iiiiiiii33iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii232iiiiiii132iiiiiiii33iiiiiiiiii132......", "....23iiiiiii233333333333333333333332ii3..........23333321iiiiiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii1321111122233222222223333333212332.......", "....13iiiiiiiiiii1222222222211iiiiiiii33...............22333333333333333322222223222111111322222222233333333333333333333333333333333333333333333222222232..233332.........", ".....33333333333333333333333333333333331............................111222222333333333333333333333222222221111............................................................", "23333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332", "33iiiiiiii2111111111111121111111111iii21iiiiiiiiiiii2111111111111122111111111111221111111111112211111111111122111111111111121111111111111311111111111113111111111111111123", "33iiiiiiii132iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii231iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiiiiii23", "33iiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiiii23", "33iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii22iiiiiiiiiiii22iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii13iiiiiiiiiiii13iiiiiiiiiiii131iiiiiiiiiii23"]};
+const PM={"seated": ["................................................2332................................................", "...............................................333333...............................................", ".............................................1333333332.............................................", "............................................3333333333333...........................................", "............................................33333333333331..........................................", "..........................................1233333333333333..........................................", "........................................233333323333133323332.......................................", ".......................................33233323333333323333132......................................", "......................................3333333333333333333333331.....................................", ".....................................23233333333333323333333333.....................................", ".....................................3333331ii12333332i113333331....................................", ".....................................32133iiiiiiiiiiiiiiii333332....................................", ".....................................23333iiiiiiii2iiiiiiii33332....................................", ".....................................332323333331231233333233332....................................", "....................................133332i3333332i3333332i33323....................................", "....................................1333322333333323333333i33333....................................", ".....................................33333ii222ii33122332ii33333....................................", ".....................................23323iiiiii131iiiiiii23333.....................................", "......................................33332iiii232i23iiiii33331.....................................", "......................................33333iii113333221ii23333......................................", "......................................133333ii233333331i13333.......................................", ".......................................3323332ii3333iii3332i3.......................................", ".......................................322331233iii1233233323.......................................", ".......................................2332333223333312333332.......................................", "........................................1332332iiiiii233333333321...................................", "....................................233331iiii22iiii221iii32i1333331................................", "................................233332iiiiiiiiiiiiiiiiiiii33iii23223333.............................", "............................133332iiiiiiiiiiiiiiiiiiiiiii233iiii33ii322332..........................", "..........................2332iiiiiiiiiiiiiiiiiiiiiiiiiii333iiii132i33ii3333........................", "........................233iiiiiiiiiiiiiiiiiiiiiiiiiiiii2333iiiii33i23iii32332......................", ".......................331iiiiiiiiiiiiiiiiiiiiiiiiiiiii13233iiiii33i13iii23i232.....................", "......................33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32i33iiiii33ii3iiii3ii132....................", ".....................231iiiiiiiiiiiiiiiiiiiiiiiiiiiiii33i333iiiii33ii31iii32ii33....................", ".....................32iiiiiiiiiiiiiiiiiiiiiiiiiiiii133i3323iiiii33ii32iii32iii31...................", "....................13iiiiiiiiiiiiiiiiiiiiiiiiiiiii232i33i23iiiii33ii32iii32iii33...................", "....................33iiiiiiiii3iiiiiiiiiiiiiiiiii331i33ii33iiiii33ii31iii32iii33...................", "....................33iiiiiiiii31iiiiiiiiiiiiiii133ii33iii33iiiii33ii3iiii31iii33...................", "....................33iiiiiiiii33iiiiiiiiiiiii1332ii33iii233iiiii32i13iiii3iiii33...................", "....................33iiiiiiiiii32iiii23iii13332ii133iii1332iiiii31i23iii13iiii332..................", "....................33iiiiiiiiii2332211233332iiii232iiii3331iiii23ii23iii33iiii333..................", "....................33iiiiiiiiii2322333321iiiii133iiiii3323iiiii33ii33iii33iii23131.................", "....................23iiiiiiiiii32iiiiiiiiiiii332iiiii33i33iiiii33ii33iii32iii33i32.................", "....................23iiiiiiiii13iiiiiiiiiii332iiiii133i233iiiii32ii33ii23iiii32i33.................", "....................23iiiiiiiii33331iiiii2332iiiiii232i2331iiiii3iii32ii33iii33ii33.................", "....................33iiiiiiiii333333333331iiiiii133ii1333iiiii23iii32ii33ii132ii33.................", "....................33iiiiiiiii3233iiiiiiiiiiii1332ii23233iiiii33iii31ii32ii33iii13.................", "....................32iiiiiiii13ii33iiiiiiiii2332iii231i33iiiii31iii3iii3ii231iiii32................", "...................13iiiiiiiii33ii3333222233331iiii33iii32iiiii3iiii3iii3ii33iiiii33................", "...................33iiiiiiiii33ii32i233322iiiiii232iiii31iiiii1iiii3iii3i13iiiiii33................", "...................32iiiiiiiii31ii32iiiiiiiiiii3331iiiii31iiiiiiiiii3ii13i3233331i33................", "...................31iiiiiiii33ii1332iiiiii12333iiiiiii231iiiiiiiiii3ii13333321iii23................", "..................23iiiiiiiii32ii3313333333331iiiiiiiii23iiiiiiiiiii3i1331iiiiiiii23................", "..................33iiiiiiii23iii3iiiiiiiiiiiiiiiiiiiii33iiiiiiiiiii3233333322223223................", ".................13iiiiiiiii33ii232iiiiiiiiiiiiiiiiiiii33iiiiiiiiii13332112333332i23................", ".................33iiiiiiii23ii13232ii333333333333333333332iiiiii13331iiiiiiiiiiii23................", "................13iiiiiiiii33i132ii333333333322222211121233332ii332223331iiiiiiiii23................", "................33iiiiiiii23ii33iiiiii33i1222233333333333322333333331ii2331iiiiiii13................", "...............23iiiiiiii13333333iiiii131iiiiiiiiiiiiiiiiii33331iii2332ii2331iiiiii33...............", "...............32iiiiiiii332iiii333iiii231ii2332222333333333322332iii2331ii2332iiii23...............", "..............23iiiiiiii33iiiiiiii13ii333321332333321iiii222iiii1332iii23331i133332i33..............", "............2333iiiiiii33iiiiiiiiiiiii333333333333333221iiiiii12333332iiii33332ii2333333............", "........23333131iiiiii33iiiiiiiiiiiiiii2333333333321121ii1233333321133333333222iiiiiiii23332........", ".....13332iii23iiiiii23iiiiiiiiiiiiiiiiiiii13333333333333332iii1223322iiii133333333333332i233331....", "....333iiiiii32iiiii13222222222333333333333333333333333331iiiiiiiiiiiiiiiiiii32332iiiiii1iiii12331..", "..233iiiiiii13iiiiii33333323332333333332ii331ii33ii32iiiiiiiiiiiiiiiiii12333333333iiiiiiiiiiiiii232.", ".231iiiiiii232iiiii23iiiiiii23332i1332ii233iii33iii31iiiiiiiiiiiii23333332iiiiiiiiiiiiiiiiiiiiiii23.", ".32iiiiiii23iiiiiii33iii133331ii1332iii232iii33iii23iiiiiiii12333332iiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiiii31i31i32ii3233331iii2333iiii232iii231iii33iii12333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiii23ii32i32ii3331iiii2332iiiii232iii232iii232333321iiii33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "13iiiiiii33133ii23ii32iii13332iiiiii332iii332iiii3332iiiiiiiiii332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23.", ".331iiiii3323iiii2313i133331iiiiii1331iii331iiii23i13iiiii31iiii13332iiiiiiiiiiiiiiiiiiiiiiiiiii132.", "..233iiii233332121231i321iiiiiii1332iii333iiiii231ii232iii132iiiiii23332iiiiiiiiiiiiiiiiiiiiiii133..", "....3331i2332333323iiiiiiiiiiii333iii333iiiiii331iiiii331iii331iiiiiii23331iiiiiiiiiiiiiiiiiii332...", "......2333333333313iiiiiiiii1333123332iiiiii233321iiiii13331i2331iiiiiiii333321iiiiiiiiiiii1333.....", "..........1333333232222233333333332iiiiii13331.12333333322333333332iiiiiiiii23333322222233333.......", "...........3332333333333333322..12333333332..........1222333333333333333333333333333333322..........", "............3333331...................................................112221........................", ".............3333..................................................................................."], "standing": ["..............................1333..........................", "............................23333331........................", "..........................13333333332.......................", ".........................1333333333333......................", ".........................33333333333333.....................", "........................3333333333333332....................", "......................1333333333333333333...................", ".....................133333333333333333333..................", "....................1333332ii22221ii1333333.................", "...................1333333iiiiiiiiiiii333331................", "...................233333112iii31i1221333333................", "...................3333323333322133333333333................", "...................1333332312331323212233333................", "....................133333333323333333223333................", "......................333iiiii233iiiiii3332.................", "......................3331iii233222iiii333..................", "......................2333iii133332iii1332..................", ".......................333iii233333iii333...................", ".......................3333iii2332iii3333...................", ".......................33333211iii2333333...................", ".......................333332333333333333...................", ".......................223322iiiii1i33231...................", ".....................123331231iiii23333333321...............", "..................2333333iiiiiiiiiiii1iii233333321..........", "...............2333333333iiiiiiiiiiiiiiiiiii333333331.......", "............13332ii32333333332iiii12223333333333ii1332......", "...........233iiii33i3323iiii22ii333322iii333333iiii233.....", ".........1331iiiii33i33132iiiiiiiiiiiiiii2323232iiiii133....", ".........33iiiiiii33i33i33iiiiiiiiiiiiii3323333iiiiiii131...", "........33iiiiiiii33i33i33iiiiiiiiiiii233133132iiiiiiii32...", "........33iiiiiiii33i33i1332iiiiii133331133i33ii3iiiiii33...", "..333..23iiiiiiiii33i33ii333333333332ii232i231i33iiiiii33...", "..333313331iiiiiii33i33iii33iiiiiiiii1332i133i33iiiiiii32...", ".33333333233iiiiii33i132ii33iiiiiii2332ii233i33iiiiiiii32...", "i333322333i33iiiii23ii33iii32ii133331iii332i33iiiiiiiii33...", "i333331132ii33iiii23ii33iii33i122iiiii333ii33iiiii21iii33...", ".33333ii33iii33iiii31i132ii132iiiiii333ii233iiii232i32i33...", "..232333332ii232iii32ii33iii33iii1333iii331iiii33i131ii33...", "...132iii231ii332ii33ii33iii33iii1iii2332i231i33i231iii33...", "....133iiiiiiii33ii33ii32iii332223333321332ii33i231133123...", "......333331iii131i33ii32iii3333321ii2332iii13i231331ii23...", ".........331iiii33i32ii3iii233333333331iiiii3313332iiii13...", ".........333iiii23i3ii23iii33i22221iiiiiiiii3333333333i13...", ".........333iiii23i3ii33iii33iiiiiiiiiiiiiii333332iiiiii3...", ".........3331iii3313ii31ii231iiiiiiiiiiiiii2332iiii223223...", ".........3331ii23212ii1iii33iiiiiiiiiiiiiii23iii133322333...", ".........3332i133iiiiiiii33iiiiiiiiiiiiiiii23ii1323333333...", ".........23333331iiiiiii231iiiiiiiiiiiiiiii23ii3332233333...", ".........132331iiiiiiii232iiiiiiiiiiiiiiiii23i2333iii2ii33..", "..........33iiiiiiiiii332iiiiiiiiiiiiiiiiii23i333iiii3ii131.", "..........33iiiiiiii1331iiiiiiiiiiiiiiiiiii13i333iiii331i33.", "..........132iiiiii232iiiiiiiiiiiiiiiiiiiii1323333iiii23323.", "...........331iii133iiiiiiiiiiiiiiiiiiiiiiii333323i1i123323.", "............331iiiiiiiiiiiii32iiiiiiiiiiiiii332323133233333.", "............133332iiiiiiiiii33iiiiiiiiiiiiii3323323333333331", ".............33iiiiiiiiiiiii33iii3iiiiiiiiii33233i33331333..", ".............132iiiiiiiiiiii33ii13iiiiiiiiii33133i23333323..", "..............33iiiiiiiiiiii33ii13iiiiiiiiii33i231i3333333..", "..............33iiiiiiiiiiii32ii13iiiiiiiiii231i32i233331...", "..............332iiiiiiiiiii32ii13iiiiiiiiiii32i33i331......", "..............233iiiiiiiiiii32ii23iiiiiiiiiii32i33i33.......", "...............33iiiiiiiiii23iii23iiiiiiiiiii32i33133.......", "...............33iiiiiiiiii33iii33iiiiiiiiiii32i23332.......", "...............33iiiiiiiiii33iii33iiiiiiiiiii33iii13........", "..............133iiiiiiiii132iii32iiiiiiiiiii13iii33........", "..............133iiiiiiiii33iii13iiiiiiiiiiiiiii1333........", "..............132iiiiiiii231iii33iiiiiiiiiiiiii13132........", "..............132iiiiiiii33iiii32iiiiiiiiiiiiiiiii31........", "...............32iiiiiii231iii131iiiiiiiiiiiiiiii131........", "...............33iiiiiii33iiii33iiiiiiiiiiiiiiiii23.........", "...............33iiiiii33iiii131iiiiiiiiiiiiiiiii23.........", "...............33iiiii331iiii33iiiiiiiiiiiiiiiiii33.........", "...............33iiii331iiii131iiiiiiiiiiiiiiiiii33.........", "..............232iii331iiiii33iiiiiiiiiiiiiiiiiii33.........", "..............33113331iiiii231iiiiiiii13iiiiiiiii33.........", "..............333331iiiiiii33iiii3iiii232iiiiiiii33.........", "..............333iiiiiiiii33iiii23iiiii33iiiiiiii33.........", "..............33iiiiiiiii33iiiii32iiiii131iiiiiii33.........", "..............33iiiiiiii33iiiii33iiiiiii33iiiiiii33.........", "..............33iiiiii133iiiii331iiiii31133iiiiii33.........", ".............231iiii1332iiiii331iiiiii31i133iiiii33.........", ".............33iii1333iiiii133iiiiiiii231ii331iii33.........", ".............3333332iiiii2332iiiiiiiiii331ii332ii33.........", ".............3331iiiii23332iiiiiiiiiiiii331ii233133.........", "............232333333332iiiiiiiiiiiiiiiii232iii2333.........", "............231iiiiiiiiiiiiiiiiiiiiiiiiiii1331iii33.........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiiii332ii33.........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii133233.........", "...........332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii13331........", "...........331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii33.........", "..........333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii331........", "........23233iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii33331......", "......3331131iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23233331...", "...13331ii23iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii231ii13331.", "..133iiiii13iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32iiiii33.", "..231iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32iiiiii32", "...332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii232", "....233332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23333.", ".......1333331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii1333332...", "..........123333321iiiiiiiiiiiiiiiiiiiiiiiiiiii233332.......", "...............233333321iiiiiiiiiiiiiiiiiii13333321.........", "...................233333333321iiiiiiii13333332.............", ".........................2333333333333333321................"], "royal": ["..................33321232..................................................................", "..............333333333333333221............................................................", "........2323333333333333333333333331........................................................", ".....233333333333231333333333333333331......................................................", ".23333333333333333333333333333333333333.....................................................", "231233333333233333333331i2333333333333333...................................................", "2323333333333323333332iiiii22iiiiii233333332................................................", ".33333333333333333333iiii3333123iiiii133333332..............................................", "..3333333332333313333iii2333ii33iiiiiiii333333331...........................................", "..2333333233333333333iii2331i133iiiiiiiiii333ii3331.........................................", "..2333333333333333333i22i3331331iiiiiiiiiii1332ii33.........................................", "...233332322332333332i33ii3333ii1331i23iiiii1333333.........................................", "....2333333333333332iiii2332233112333331iiii33313333332211..................................", ".....3333333333333iiii33333333331233333332ii233i3i33333333333333321.........................", "......33333333333iiii3333i131ii3333331332iiii3233i3333333333iii1233331......................", "......33333333233iiii333ii332iii22233333iiii1313i13i13333223331iiii13332....................", ".......13333333331iii332i333iiiiii2311iiiii13312i32iii3333311333iiiiii2331..................", "........333333333333212i332iiiiiiiiiiiii12333i23i3ii21i332332i2331iiiiii333.................", "..........33333333233333321iiiiiiiiiiiii333i233iiii331ii332333ii331iiiiii133................", "...........23333333323333333321iiiii13333i3331iii1331iiii3322331i331iiiiii231...............", "...............233333333333i23333333331i3331iiii333iiiiiii331i332i331iiiiii33...............", "..................33333333333333333332iiiiiiii1331iiiiiiii3331i333i33iiiiii23...............", "....................133333333223333333iiiiiii233iiiiiiiii232331i133133iiiiii3...............", "...................1331iiiii1133333333333333332iiiiiiiii232ii331i133133iiiii31..............", "..................132i11iiii233233333333iiii23iiiiiiiii133iiii331ii33131iiii32..............", "..................33ii2333333213332333331iiii1iiiiiiiii33iiiiii331ii33iiiii132..............", "..................3323331iiii2333332333331iii1iiiiiiii332iiiiiii331i133iiii231..............", "..................33312333332iii2333333333iii33iiiiii133iiiiiiii133ii231iii232..............", "..................333332i123331iii2333333332ii331iiii33iiiiiiiiii133ii33iii132..............", "..................3332iiiiiii333iiiiiiiiii233ii233ii331iiiiiiiiiii232ii32ii132..............", "..................333iiiiiiiii13331iiiiiiiii331iiii232iiiiiiiiiiiii33ii12ii232..............", "..................331iiiiiiiiiii13332iiiiiiii333iii33iiiiiiiiiiiiii132iiiii231..............", "..................33iiiiiiiiiiiiii1332iiiiiiii1331231iiiiiiiiiiiiiii33i23ii33...............", ".................133iiiiiiiiiiiiiii3331iiiiiiiii3333iiiiiiiiiiiiiii233i131i33...............", ".................233iiiiiiiiiiiiii233331iiiiiiiii232iiiiiiiiiiiiii23332i32i33...............", ".................233iiiiiiiiiiiiii3333331iiiiiiiiiiiiiiiiiiiiiiii233i33i33232...............", ".................233iiiiiiiiiiiii332333331iiiiiiiiiiiiiiiiiiiiii332ii33i3333................", ".................133iiiiiiiiiii13313331333iiiiiiiiiiiiiiiiiiiii332ii13313233................", "..................33iiiiiiiiii23313333i3333iiiiiiiiiiiiiiiiii1331iii33133231................", "..................33iiiiiiii2332133133i233331iiiiiiiiiiiiiii3333333332i3333.................", "..................33iiiiii2332i332i33ii3333332iiiiiiiiiiiii332123321ii33133.................", "..................33iiii1332i3331i331ii33333233iiiiiiiiii13331iiiiii2331i32.................", "..................33iiiiii2333ii1331iii33333i233iiiiiiii23312333223331iii33.................", "..................131iii2331iii233iiii1333333i1332iiii1332iiiiiiiiiiiiiii33.................", "...................33iiiiiiii1332iiiii3333333iii233333331iiiiiiiiiiiiiiii231................", "...................33iiiiii1333iiiiii332333333iiii1232iiiiiiiiiiiiiiiiiiii33................", "...................23iiii1332iiiiiii332i3333331iiiiiiiiiiiiiiiiiiiiiiiiiii33................", "....................32iii1iiiiiiii1331ii33333331iiiiiiiiiiiiiiiiiiiiiiiiii133...............", "....................33iiiiiiiiii1333iiii323331331iiiiiiiiiiiiiiiiiiiiiiiiii33...............", "....................23iiiiiiii2332iiiii2323333i332iiiiiiiiiiiiiiiiiiiiiiiii133..............", ".....................32iiii13332iiiiiii33i33233i2332iiiiiiiiiiiiiiiiiiiiiiii331.............", ".....................32iii121iiiiiiiiii33i132233ii23331iiiiiiiiiiiiiiiiiiiiii33.............", ".....................33iiiiiii12333333332ii33i1331ii133332iiiiiiiiiiiiiiiiiii331............", ".....................13333333333321iii33iii132ii3331iii13333332iiiiiiiiiiiiiii33............", ".......................13321iiiiiiiiii33iiii232ii133321iiiii222iiiiiiiiiiiiiii231...........", ".........................33iiiiiiiiiii33iiiii2331iii23333333331iiiiiiiiiiiiiiii33...........", ".........................232iiiiiiiiii33iiiiiii12iiiiiii122221iiiiiiiiiiiiiiiii232..........", "..........................33iiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiiiiiii122333333iiii331.........", "..........................331iiiiiiiii33iiiiiiiiiiiiiii122213333333333322221iiiii33.........", "..........................232iiiiiiiii33iiiiiiii223333333333333332222333332ii1iii133........", "...........................33iiiiiiii232i122333333321i11iiiiiiiiiiiiiiiii23332331i232.......", "...........................33iiiiiiii333333321iiiiiiiiiiiiiiiiiiiiiiiiiiiiii233233133.......", "..........................233iiiiiiii333333321iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32333233......", ".........................33332iiiiiii3333333333333333322333333333333331iiiiiiiii233333......", "......................23332332iiiiii13133233333332233333333322222111iiiiiiiiiiiii333333.....", "....................2333322333iiiiii33i133133322333332iiiiiiiiiiiiiiiiiiiiiiiiiiii33333.....", "..............2333333233123233iiiiii33iii332i3332ii2333333321iiiiiiiiiiii123iiiiiii33333....", "......13333323321iiii332i33233iiiiii33iiii2331i2333iiiii12333333333333333321iiiiiiii33331...", ".....233222232iiiii1332i33i333iiiiii331iiiii3331i23332iiiiiiiiiiiiiiiiiiiiiiiiiiiiii13333...", ".....1333321iiiiii233ii3312333iiiiii233iiiiiii3333ii33332iiiiiiiiiiiiiiiiiiiiiiiiiiii23333..", ".......12333333333333333113232iiiiiii331iiiiiiiiiiiiii1333332iiiiii1iiiiiiiiiiiiiiiii333232.", "..............221112223333333iiiiiiii133iiiiiiiiiiiiiiiii12333333333iiiiiiiiiiiiiiii1333i332", "........................2333iiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiii111iiiiiiiiiiiiiiiiii3333ii33", ".....................13332iiiiiiiiiiii33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii3333ii133", "...................23332iiiiiiiiiiii133333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23333333333.", "..................3331iiiiiiiiiiii2333.22333333333333332221iiii11iiiiii1223333333321.111....", "................2333313211iiiiiii133.............12223333333333333333333333322..............", "................3332333332i3iiiii331........................................................", "................13333133i133iii2331.........................................................", ".................233333333332i331...........................................................", "..................13333333333232............................................................", "......................123333331............................................................."], "reclining": ["................................................233333333333321...........................................................................................................", ".......................112223332............2333321iiiiiiii1223333333221......................122222221...................................................................", "....................23333333333333322112213331iii22iiiiiiiiiiiiiiiii22333333333333323333333333332222233333333322..........................................................", "...................233333333333333333333332iiiiii23333321iiiiiiiiiiiiiiiiiiiiii122222211iiiiiiiiiiiiiiiiiiiii22333333333221...............................................", "................333333332ii3333iii2333332iiiiiiiiiiiii123333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii12333333333221.....................................", "...............333333333iii3313iii12i323iiiiiiiiiiii2321iiii1233333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333222111...12333333333.......", ".............333333333333i13333213333232iiiiiiiiiiiii22333333221iii1233333333221iiiiiiiiiiiiiiii1iiii33333333333332221iiiiiiiiiiiiiiiiiiiiiii1222333333333221iii33333.....", "............1333333333333i23233333333323iiiiiiiiiiiiiiiiiiii123333333221iii122333333333333333333333iiiiiiiiiiiiii1222333333333332221iiiiiiiiiiiiiiiiiiiiiiiiiiii333232....", "..........231233333333331ii3333i12131333iiiiiiiiiiiiiiiiiiiiiiiiiiii12233333333222111iiiiiiiiiiiii32iiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333322211iiiiiiiiiiii1i1233....", "........1331...133333333iii3333iiii233331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122333333333333333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333iiiiii233323....", ".....13333.........3333333233323333333331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23....", "....332i333.........333333333333333333323iiiiiiiiiiiiiiiiii231iiiiiii131iiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii132iiiiiiiiiiiiii233333323....", "....33ii1332..........133333333332......331iiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiii1332iiiiiii33333222223331111iii2331iiiiii1331iiiiii1332iiiiiiiiiiiiiiiiiii33....", "....33iii132.............................331iiiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiiii332iiiiii12332222222333333333333333333333333333333333333332222iiiiiiiii32....", "....33iiii32..............................233iiiiiiiiiiiiiiiiiii232iiiiiii133iiiiiii133iiiiiiii331iiiiiii332iiiiiii232iiiiiii232iiiiiii133iiiiii11332222221iiiiiiii33.....", "....33iiii132.........................232...3332iiiiiiiiiiiiiiiiii331iiiiiii231iiiiiii232iiiiiii132iiiiiii133iiiiiiii33iiiiiiii331iiiiiii232iiiiiii232iiiiiiiiiiii131.....", "....33iiiii1331....................13333......133331iiiiiiiiiiiiiii232iiiiiii132iiiiiiii33iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii232iiiiiii132iiiiiiii33iiiiiiiiii132......", "....23iiiiiii233333333333333333333332ii3..........23333321iiiiiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii1321111122233222222223333333212332.......", "....13iiiiiiiiiii1222222222211iiiiiiii33...............22333333333333333322222223222111111322222222233333333333333333333333333333333333333333333222222232..233332.........", ".....33333333333333333333333333333333331............................111222222333333333333333333333222222221111............................................................", "23333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332", "33iiiiiiii2111111111111121111111111iii21iiiiiiiiiiii2111111111111122111111111111221111111111112211111111111122111111111111121111111111111311111111111113111111111111111123", "33iiiiiiii132iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii231iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiiiiii23", "33iiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiiii23", "33iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii22iiiiiiiiiiii22iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii13iiiiiiiiiiii13iiiiiiiiiiii131iiiiiiiiiii23"], "mara": [".....................................33.................................................................", "............................13333333333.................................................................", "...........................2333333333333.....1111122221111..............................................", "...........................333333233333333333333333333333333333333321...................................", "......................3333333333332232iiiiii1112111111iiiiiiiiiii2233333321.............................", ".....................2312233333122333333333333333333333333333333333221ii2333331.........................", ".....................13333333333333332iiiii2333333321333........1222333333333333331.....................", "....................13333333iiii13333iiiiiii2333333333133..................123333333331.................", "...................13333312323ii233332iiiiiii332233313333..........................2333331..............", "...................333331ii333i133333332iiiiii1332i323333...............................21..............", "...................33333iii13333333331233iiiiiiii2332333332.............................................", "...................33233iiii23333333233232iiiii23323332322332...........................................", "...................33i33iiiiii33333iii2333iiii1322333233333133313332....................................", "...................131333iiiiii13333iiii233iii1333333333313323333313113.................................", "....................333331iiiii3333332iiii33iiii12333332333333333ii3333331..............................", ".....................33333iiii33i2333331iii33iiiiiii333233333122iiii13312332............................", ".....................32323iiii32i333ii13iiii33333333333333313333333333332i231...........................", "....................331323iiii3123i3321iiiii133iii111133333332i2331132i333333...........................", "................1233323333iiii3223ii2333iiii33i23333333233333331233223ii31233...........................", ".........23333333321332132iiii33i32iiii33ii232333332233232133i3333333332332331..........................", "......233321iiii12332i233iiiii33i33iiiii332333331iiii13333i2333iiiii3333323333..........................", "...23332iiii123333223332iiiiii131132iiii23333333iiiiii33333333332ii33233233333..........................", "..332ii233333333333321iiiiiiiii33133iii331i3333331iiiii3323313333323233333333331........................", ".331i133333221iiiiiiiiiiiiiiii133i33ii23iii33313332iii13333ii33i333233323323333.........................", "231i13233iiiiiiiiiiiiiiiiiiiii333i33ii33iii333323232ii33233ii1333333333333333333333333333332............", "33ii33i33iiiiiiiiiiiiiiiiii133331132ii33ii3331233332ii133333233333333333333333333333333iii13331.........", "23ii132232iiiiiiiiiiiii233333331i33iii33i2333ii13122ii23333233333333333333333i23333iiiiiiiiii2331.......", ".33ii23i233iiiiiiiii2333322332i233iii23333332iii33iiiii3333i23333332i33333332ii3331i1331iiiiiii233......", ".132ii33i133iiii1233312333333333333333333331iiii33iiiiii333233333333333333i32ii32iiii333iiiiiii3333331..", "..33iii31i23ii1333123332i3333333333333332iiiiiii32iiiii333323333333333323333ii23ii13331333iii2333333331.", "..23iii33ii33232i1332ii2332i2333333331iiiiiiiiii33iiiii23333333333333333333ii23333331...233333333332233.", "..33iii13ii333233331ii332233333321iiiiiiiiiiiiii133iiiii333333333333333331i133232...........133333iii131", ".231iiiiiii23333.2333232232332iiiiiiiiiiiiiiiiiii333iiiii23333333333333ii23332i33..........233333iiiii33", ".33333332ii23233....33333332iiiiiiiiiiiiiiiiiiiii3332ii131i233333333331233133ii23.........3333222iiiii33", ".1.....232i33.23....2323331iiiiiiiiiiiiiiiiiiiii23333iiiiiiii233332233332333ii133........23333333232ii33", "........33232......332i333iiiiiiiiiiiiiiiiiiiiii3333332iiiiii332iii1333332ii1333..........2333i333333132", "......233332......331i2331iiiiiiiiiiiiiiiiiiii1333133233iiiii33333333333ii2333............1332i33333333.", "....133332.......231ii3332iiiiiiiii13333332ii332i2312331iiiii21i12333i33i332...............133233333331.", ".................23iii3333iiiiiiiii33iiii23333iiii232i232iiiii333333233213.....................3333331..", ".................132ii13133iiiiiii33i221iii333iiiiii32iiiiiiiiii2333331ii32....................23332....", "..................331ii33133iiiiii333323333333332iiiiiiiii32ii1331ii331i132.............................", "...................3322i3313333333331233323333333332iiiiii1iiiiiiiiii33333..............................", "...................122333331322333333321233333333i23333233332iiiii1333333...............................", "........................333333...133233333i13333333323333333333333333333321.............................", "........................332333...3333333iiiiii23333333333333333333333313333332..........................", "........................23333....133133iiiiiiiiiii22233333333333333333331iii2332........................", ".........................232.......1331iiiiiiiiiiiiiii3333233iiii1222iiiiiiiii2331......................", ".................................23331iiiiiiiiiiiiiii23333333iiiiiiiiiiiiiiiiiii333333331...............", "...............................2332iiiiiiiiiiiiiiiiii33333333iiiiiiiiiiiiiiiiiiiiii22333333.............", "..............................332iiiiiiiiiiiiiiiiiii333323233iiiiiiiiiiiiiiiiiiiiii133iii23331..........", "...........................2333331iiiiiiiiiiiiiiiii1333333231iiiiiiiiiiiiiii122233333iiiiii13331........", ".......................23333222233331iiiiiiiiiiiiii333313333iiiiiiiiiiiii3333333321iiiii33333333........", ".....................23333332iiiiii333iiiiiiiiiii13323133231iiiiiiiiiiii332iiiiiiii12333321331..........", "......................1233i13332iiii1332iiiiiiii23323213233iiiiiiiiiiii331133333333333213333............", ".........................33i1333331iii233333322331133i3333333332iiiii23312332iiiiiii33ii2331............", ".........................23133iii3331iiiii1223332i33i2333iiiii233333332i233ii132iiii12i1332.............", "..........................3333iiii1333322212331ii33ii333iiiiiii1222iii23333333331iiiiii233..............", "..........................1332iiii32i23333332iii33ii133333333333333333331i333iiiiiiiiii131..............", ".........................1333iiiii33232ii331iii33iii33iiiiiiiiiiiiiiiiiii331iiiiiiiiii132...............", ".......................23331iiiiii23331i33iiii331ii33iiiiiiiiiiiiiiiiii2331iiiiiiiiiii33................", "......................332iiiiiiiiiiiiii232iii331iii3223333333332iiiiii3333iiiiiiiiiii232................", ".....................132iiiiiiiiiiiiii333iii132iiii3332......1333333333131iiiiiiiiiii33.................", ".....................33iiiiiiiiiiiii133231ii33iiiii232...........1222..23iiiiiiiiiii331.................", "....................33iiiiiiiiiiiii133..32ii33iiiiii233.................32iiiiiiiii332..................", "...................232iiiiiiiiiiii133...33ii33iiiiiii133................33iiiiiiii232...................", "..................132iiiiiiiiiiii133....33ii133iiiiiii133..............232iiiiiii332....................", "..................33iiiiiiiiiii1333....232iii132iiiiiii133............232iiiiii1331.....................", ".................33iiiiiiiiii33331...1332iiiii33iiiiiiii231..........133iiiiii233.......................", "................331iiiiii133331.....233iiiiiii1i123321iii32..........33iiiiii332........................", "............123331iiii233331.......232iiiiiiiii333223331132.........231iiiii331.........................", ".........233332iiiiii332...........33iiiiiiiii231.....3333.........233iiiii232..........................", "........232iiiiiiiii33.............32iiiiiiiii33......331........1333iiiiii33...........................", "........231iiiiiiiii132............33iiiiiiiii33................1331iiiiiii33...........................", ".........231iii11i231331............333223333332................33iiiiiiiii2332.........................", "........133ii3i2331331331............12333221...................33iiiiiiiiiii2333331....................", "........33ii233ii33i33132.......................................133321ii23332iiiii23322.................", "........13333233333333331..........................................23333322233332ii13333................", ".........2332..33333333.......................................................12333333333...............", "........133...33333331.................................................................22..............."]};
 const POSES=[
  {k:'seated',n:'Bhūmisparśa mudrā · the Buddha touching the earth'},
  {k:'standing',n:'Abhaya and varada mudrā · the standing Buddha, one hand raised in fearlessness, the other open in giving'},
@@ -115,11 +116,1456 @@ const POSES=[
 const KEYS="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`~!@#$%^&*()-_=+[]{}\\|;:'\",.<>/?";
 const SET={'3':"#@&%$8BWM",'2':"*+=x?/\\|",'1':".:;'`,-~",'i':KEYS};
 const ALPHA={'3':1,'2':.85,'1':.6,'i':.13};
-const QUOTES=[
- {t:"The phenomena of life may be likened unto a dream, a phantasm, a bubble, a shadow, the glistening dew, or lightning flash, and thus they ought to be contemplated.",a:"The Diamond Sutra, ch. XXXII · tr. William Gemmell, 1912"},
- {t:"There ought to be cultivated a condition of complete independence of mind.",a:"The Diamond Sutra, ch. XIV · tr. William Gemmell, 1912"},
- {t:"A past thought is not perceived, a future thought is not perceived, and the present thought is not perceived.",a:"The Vajracchedikā (Diamond Sutra) · tr. F. Max Müller, 1894"}
-];
+const LIB0={
+ "about": "Buddha Helps passage library. Each passage is quoted exactly from a public-domain translation. 'tags' are words people might type; 'about' describes the situation in plain modern words (used for meaning matching). Edit freely: add tags, add passages, change 'about'. Passages with topic 'general' are shown when nothing else fits. Passages with topic 'mara' are shown only on the Mara screen.",
+ "passages": [
+  {
+   "id": "vajra32",
+   "text": "The phenomena of life may be likened unto a dream, a phantasm, a bubble, a shadow, the glistening dew, or lightning flash, and thus they ought to be contemplated.",
+   "source": "The Diamond Sutra, ch. XXXII · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "vajra14",
+   "text": "There ought to be cultivated a condition of complete independence of mind.",
+   "source": "The Diamond Sutra, ch. XIV · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "vagra-mind",
+   "text": "A past thought is not perceived, a future thought is not perceived, and the present thought is not perceived.",
+   "source": "The Vajracchedikā (Diamond Sutra) · tr. F. Max Müller, 1894",
+   "link": "https://www.gutenberg.org/ebooks/64623",
+   "topic": "general",
+   "tags": [],
+   "about": ""
+  },
+  {
+   "id": "dhp239",
+   "topic": "clutter",
+   "tags": [
+    "clean",
+    "cleaning",
+    "clean up",
+    "tidy",
+    "declutter",
+    "decluttering",
+    "mess",
+    "messy",
+    "clutter",
+    "cluttered",
+    "dirty",
+    "filthy",
+    "organize",
+    "organizing",
+    "little by little"
+   ],
+   "about": "my room or house is messy and dirty; cleaning up slowly, one small step at a time",
+   "text": "Let a wise man blow off the impurities of his self, as a smith blows off the impurities of silver one by one, little by little, and from time to time.",
+   "source": "Dhammapada 239 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_239"
+  },
+  {
+   "id": "dhp241",
+   "topic": "clutter",
+   "tags": [
+    "repair",
+    "broken",
+    "fix",
+    "fixing",
+    "house",
+    "apartment",
+    "maintenance",
+    "chores",
+    "trash",
+    "garbage"
+   ],
+   "about": "my home is falling apart, things need fixing and I keep putting off chores",
+   "text": "The taint of prayers is non-repetition; the taint of houses, non-repair; the taint of the body is sloth; the taint of a watchman, thoughtlessness.",
+   "source": "Dhammapada 241 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_241"
+  },
+  {
+   "id": "dhp200",
+   "topic": "clutter",
+   "tags": [
+    "stuff",
+    "belongings",
+    "possessions",
+    "hoard",
+    "hoarding",
+    "junk",
+    "closet",
+    "clutter",
+    "minimalism",
+    "minimalist"
+   ],
+   "about": "I own too much stuff and my things weigh on me; I want to let go of possessions",
+   "text": "Let us live happily then, though we call nothing our own! We shall be like the bright gods, feeding on happiness!",
+   "source": "Dhammapada 200 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_200"
+  },
+  {
+   "id": "dhp369",
+   "topic": "clutter",
+   "tags": [
+    "empty",
+    "declutter",
+    "too much",
+    "overloaded",
+    "heavy"
+   ],
+   "about": "my life feels too full and heavy, I need to empty things out and lighten the load",
+   "text": "O Bhikshu, empty this boat! if emptied, it will go quickly; having cut off passion and hatred thou wilt go to Nirvana.",
+   "source": "Dhammapada 369 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxv-the-bhikshu-mendicant#pp_369"
+  },
+  {
+   "id": "dhp122",
+   "topic": "clutter",
+   "tags": [
+    "small steps",
+    "pile",
+    "piles",
+    "piling up",
+    "laundry",
+    "dishes",
+    "mess",
+    "messy",
+    "room",
+    "clothes",
+    "chores"
+   ],
+   "about": "everything is piling up, dishes and laundry; small good actions add up drop by drop",
+   "text": "Let no man think lightly of good, saying in his heart, It will not come nigh unto me. Even by the falling of water-drops a water-pot is filled; the wise man becomes full of good, even if he gather it little by little.",
+   "source": "Dhammapada 122 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-ix-evil#pp_122"
+  },
+  {
+   "id": "snp33",
+   "topic": "clutter",
+   "tags": [
+    "cows",
+    "responsibilities",
+    "more stuff"
+   ],
+   "about": "the more things and responsibilities I have, the more cares and worries I carry",
+   "text": "'He who has sons has care with (his) sons,'--so said Bhagavat,--'he who has cows has likewise care with (his) cows; for upadhi (is the cause of) people's cares, but he who has no upadhi has no care.'",
+   "source": "Sutta Nipāta 33, Dhaniyasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_33"
+  },
+  {
+   "id": "dhp214",
+   "topic": "desire",
+   "tags": [
+    "lust",
+    "sex",
+    "sexual",
+    "horny",
+    "porn",
+    "hookup",
+    "hook up",
+    "erotic",
+    "fantasy",
+    "fantasies",
+    "attraction",
+    "body count"
+   ],
+   "about": "lust and sexual desire; I can't stop thinking about sex or someone's body",
+   "text": "From lust comes grief, from lust comes fear; he who is free from lust knows neither grief nor fear.",
+   "source": "Dhammapada 214 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_214"
+  },
+  {
+   "id": "dhp186",
+   "topic": "desire",
+   "tags": [
+    "lust",
+    "wanting",
+    "never enough",
+    "satisfied",
+    "pleasure",
+    "cravings"
+   ],
+   "about": "no matter how much I get, it's never enough; pleasures fade quickly and leave pain",
+   "text": "There is no satisfying lusts, even by a shower of gold pieces; he who knows that lusts have a short taste and cause pain, he is wise;",
+   "source": "Dhammapada 186 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiv-the-buddha-the-awakened#pp_186"
+  },
+  {
+   "id": "dhp347",
+   "topic": "desire",
+   "tags": [
+    "addicted",
+    "addiction",
+    "hooked",
+    "can't stop",
+    "cant stop",
+    "obsessed",
+    "compulsive",
+    "scrolling",
+    "doomscrolling",
+    "gaming",
+    "binge"
+   ],
+   "about": "I'm caught in a habit or addiction I built myself and can't stop, like being stuck in a web",
+   "text": "Those who are slaves to passions, run down with the stream (of desires), as a spider runs down the web which he has made himself; when they have cut this, at last, wise people leave the world free from cares, leaving all affection behind.",
+   "source": "Dhammapada 347 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_347"
+  },
+  {
+   "id": "dhp336",
+   "topic": "desire",
+   "tags": [
+    "craving",
+    "cravings",
+    "urge",
+    "urges",
+    "temptation",
+    "tempted",
+    "relapse",
+    "quit",
+    "quitting"
+   ],
+   "about": "fighting cravings and urges; trying to quit something and stay strong",
+   "text": "He who overcomes this fierce thirst, difficult to be conquered in this world, sufferings fall off from him, like water-drops from a lotus leaf.",
+   "source": "Dhammapada 336 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_336"
+  },
+  {
+   "id": "dhp334",
+   "topic": "desire",
+   "tags": [
+    "restless",
+    "distracted",
+    "jumping",
+    "fomo",
+    "chasing",
+    "shopping",
+    "buy",
+    "buying"
+   ],
+   "about": "restlessly chasing one want after another, shopping, scrolling, jumping from thing to thing",
+   "text": "The thirst of a thoughtless man grows like a creeper; he runs from life to life, like a monkey seeking fruit in the forest.",
+   "source": "Dhammapada 334 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiv-thirst#pp_334"
+  },
+  {
+   "id": "dhp13",
+   "topic": "desire",
+   "tags": [
+    "temptation",
+    "tempted",
+    "weak",
+    "passion",
+    "passions",
+    "impulse",
+    "impulsive"
+   ],
+   "about": "I give in to temptation and impulses because my mind is unguarded",
+   "text": "As rain breaks through an ill-thatched house, passion will break through an unreflecting mind.",
+   "source": "Dhammapada 13 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_13"
+  },
+  {
+   "id": "dhp290",
+   "topic": "desire",
+   "tags": [
+    "instant gratification",
+    "short term",
+    "long term",
+    "sacrifice",
+    "discipline",
+    "delay"
+   ],
+   "about": "choosing long term happiness over a quick small pleasure; self-discipline",
+   "text": "If by leaving a small pleasure one sees a great pleasure, let a wise man leave the small pleasure, and look to the great.",
+   "source": "Dhammapada 290 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxi-miscellaneous#pp_290"
+  },
+  {
+   "id": "dhp215",
+   "topic": "love",
+   "tags": [
+    "love",
+    "in love",
+    "crush",
+    "girlfriend",
+    "boyfriend",
+    "gf",
+    "bf",
+    "partner",
+    "relationship",
+    "romance",
+    "dating",
+    "situationship",
+    "wife",
+    "husband",
+    "marriage",
+    "married"
+   ],
+   "about": "I'm in love or in a relationship and it makes me anxious and afraid of losing them",
+   "text": "From love comes grief, from love comes fear; he who is free from love knows neither grief nor fear.",
+   "source": "Dhammapada 215 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_215"
+  },
+  {
+   "id": "dhp213",
+   "topic": "love",
+   "tags": [
+    "miss",
+    "missing",
+    "attached",
+    "attachment",
+    "clingy",
+    "ex",
+    "breakup",
+    "break up",
+    "broke up",
+    "dumped",
+    "heartbreak",
+    "heartbroken"
+   ],
+   "about": "I miss someone terribly, my breakup or heartbreak hurts, I'm too attached",
+   "text": "From affection comes grief, from affection comes fear; he who is free from affection knows neither grief nor fear.",
+   "source": "Dhammapada 213 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_213"
+  },
+  {
+   "id": "dhp211",
+   "topic": "love",
+   "tags": [
+    "ghosted",
+    "left me",
+    "cheated",
+    "rejected",
+    "rejection",
+    "unrequited"
+   ],
+   "about": "losing someone I loved, being left or rejected by the person I love",
+   "text": "Let, therefore, no man love anything; loss of the beloved is evil. Those who love nothing and hate nothing, have no fetters.",
+   "source": "Dhammapada 211 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_211"
+  },
+  {
+   "id": "dhp204",
+   "topic": "love",
+   "tags": [
+    "trust issues",
+    "jealous",
+    "jealousy",
+    "insecure",
+    "lied",
+    "lying"
+   ],
+   "about": "trust problems in my relationship, jealousy and insecurity",
+   "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
+   "source": "Dhammapada 204 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_204"
+  },
+  {
+   "id": "snp149",
+   "topic": "love",
+   "tags": [
+    "kindness",
+    "goodwill",
+    "compassion",
+    "hate"
+   ],
+   "about": "wanting to love everyone and feel goodwill instead of bitterness",
+   "text": "And let him cultivate goodwill towards all the world, a boundless (friendly) mind, above and below and across, unobstructed, without hatred, without enmity.",
+   "source": "Sutta Nipāta 149, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_149"
+  },
+  {
+   "id": "snp148",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "mom",
+    "mum",
+    "mommy",
+    "mama",
+    "amma",
+    "aai",
+    "maa",
+    "ma",
+    "child",
+    "children",
+    "baby",
+    "kid",
+    "kids",
+    "son",
+    "daughter",
+    "parenting"
+   ],
+   "about": "my mother, a mother's love for her child; caring for my kids",
+   "text": "As a mother at the risk of her life watches over her own child, her only child, so also let every one cultivate a boundless (friendly) mind towards all beings.",
+   "source": "Sutta Nipāta 148, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_148"
+  },
+  {
+   "id": "dhp332",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "mom",
+    "mum",
+    "father",
+    "dad",
+    "daddy",
+    "papa",
+    "appa",
+    "baba",
+    "parents",
+    "parent"
+   ],
+   "about": "my mother and father, my parents",
+   "text": "Pleasant in the world is the state of a mother, pleasant the state of a father, pleasant the state of a Samana, pleasant the state of a Brahmana.",
+   "source": "Dhammapada 332 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_332"
+  },
+  {
+   "id": "snp261",
+   "topic": "family",
+   "tags": [
+    "parents",
+    "mother",
+    "father",
+    "mom",
+    "dad",
+    "wife",
+    "husband",
+    "kids",
+    "children",
+    "family",
+    "home",
+    "household",
+    "job"
+   ],
+   "about": "looking after my parents, my spouse and children, and having a quiet steady job",
+   "text": "Waiting on mother and father, protecting child and wife, and a quiet calling, this is the highest blessing.",
+   "source": "Sutta Nipāta 261, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_261"
+  },
+  {
+   "id": "snp97",
+   "topic": "family",
+   "tags": [
+    "old parents",
+    "aging parents",
+    "elderly",
+    "grandma",
+    "grandpa",
+    "grandmother",
+    "grandfather",
+    "take care",
+    "support",
+    "caregiver",
+    "caregiving"
+   ],
+   "about": "taking care of my aging parents and grandparents",
+   "text": "He who being rich does not support mother or father who are old or past their youth,--that is the cause (of loss) to the losing (man).",
+   "source": "Sutta Nipāta 97, Parâbhavasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_97"
+  },
+  {
+   "id": "dhp109",
+   "topic": "family",
+   "tags": [
+    "grandma",
+    "grandpa",
+    "grandparents",
+    "elders",
+    "respect",
+    "aunt",
+    "uncle",
+    "nani",
+    "dadi",
+    "ajji",
+    "ajja"
+   ],
+   "about": "respecting my grandparents and elders",
+   "text": "He who always greets and constantly reveres the aged, four things will increase to him, viz. life, beauty, happiness, power.",
+   "source": "Dhammapada 109 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_109"
+  },
+  {
+   "id": "snp124",
+   "topic": "family",
+   "tags": [
+    "brother",
+    "sister",
+    "sibling",
+    "siblings",
+    "bro",
+    "sis",
+    "mother-in-law",
+    "in-laws",
+    "in laws",
+    "fight",
+    "fighting",
+    "argue",
+    "arguing"
+   ],
+   "about": "fighting or arguing with my brother, sister, parents or in-laws",
+   "text": "Whosoever strikes or by words annoys mother or father, brother, sister, or mother-in-law, let one know him as an outcast.",
+   "source": "Sutta Nipāta 124, Vasalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_124"
+  },
+  {
+   "id": "snp262",
+   "topic": "family",
+   "tags": [
+    "relatives",
+    "cousins",
+    "family",
+    "extended family",
+    "brother",
+    "sister"
+   ],
+   "about": "helping and protecting my relatives and family members",
+   "text": "Giving alms, living religiously, protecting relatives, blameless deeds, this is the highest blessing.",
+   "source": "Sutta Nipāta 262, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_262"
+  },
+  {
+   "id": "dhp62",
+   "topic": "family",
+   "tags": [
+    "son",
+    "daughter",
+    "kids",
+    "control",
+    "mine",
+    "inheritance",
+    "property",
+    "wealth",
+    "controlling"
+   ],
+   "about": "feeling my children or my family's wealth belong to me; controlling parents",
+   "text": "\"These sons belong to me, and this wealth belongs to me,\" with such thoughts a fool is tormented. He himself does not belong to himself; how much less sons and wealth?",
+   "source": "Dhammapada 62 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-v-the-fool#pp_62"
+  },
+  {
+   "id": "dhp43",
+   "topic": "family",
+   "tags": [
+    "mother",
+    "father",
+    "relatives",
+    "family",
+    "expectations",
+    "pressure",
+    "disappointed"
+   ],
+   "about": "family pressure and expectations; my family can't fix my mind for me",
+   "text": "Not a mother, not a father will do so much, nor any other relative; a well-directed mind will do us greater service.",
+   "source": "Dhammapada 43 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_43"
+  },
+  {
+   "id": "dhp25",
+   "topic": "work",
+   "tags": [
+    "stress",
+    "stressed",
+    "pressure",
+    "overwhelmed",
+    "chaos",
+    "flood",
+    "burnout",
+    "burnt out",
+    "burned out"
+   ],
+   "about": "stress and pressure at work feel like a flood; I need stable ground",
+   "text": "By rousing himself, by earnestness, by restraint and control, the wise man may make for himself an island which no flood can overwhelm.",
+   "source": "Dhammapada 25 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-ii-on-earnestness#pp_25"
+  },
+  {
+   "id": "dhp81",
+   "topic": "work",
+   "tags": [
+    "boss",
+    "manager",
+    "criticism",
+    "criticized",
+    "feedback",
+    "review",
+    "performance review",
+    "praise",
+    "blame",
+    "coworker",
+    "coworkers",
+    "colleague"
+   ],
+   "about": "my boss or coworkers criticize or blame me at work",
+   "text": "As a solid rock is not shaken by the wind, wise people falter not amidst blame and praise.",
+   "source": "Dhammapada 81 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_81"
+  },
+  {
+   "id": "dhp276",
+   "topic": "work",
+   "tags": [
+    "effort",
+    "motivation",
+    "unmotivated",
+    "goals",
+    "career",
+    "sadhana",
+    "practice",
+    "discipline",
+    "routine"
+   ],
+   "about": "I have to make the effort myself; motivation, discipline and daily practice",
+   "text": "You yourself must make an effort. The Tathagatas (Buddhas) are only preachers. The thoughtful who enter the way are freed from the bondage of Mara.",
+   "source": "Dhammapada 276 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xx-the-way#pp_276"
+  },
+  {
+   "id": "dhp313",
+   "topic": "work",
+   "tags": [
+    "procrastinate",
+    "procrastinating",
+    "procrastination",
+    "putting off",
+    "deadline",
+    "deadlines",
+    "task",
+    "tasks",
+    "to do"
+   ],
+   "about": "procrastinating on a deadline; I just need to start the task and do it properly",
+   "text": "If anything is to be done, let a man do it, let him attack it vigorously! A careless pilgrim only scatters the dust of his passions more widely.",
+   "source": "Dhammapada 313 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxii-the-downward-course#pp_313"
+  },
+  {
+   "id": "dhp166",
+   "topic": "work",
+   "tags": [
+    "job",
+    "work",
+    "duty",
+    "responsibility",
+    "comparing",
+    "people pleasing",
+    "priorities"
+   ],
+   "about": "focusing on my own work and duty instead of everyone else's demands",
+   "text": "Let no one forget his own duty for the sake of another's, however great; let a man, after he has discerned his own duty, be always attentive to his duty.",
+   "source": "Dhammapada 166 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xii-self#pp_166"
+  },
+  {
+   "id": "snp267",
+   "topic": "work",
+   "tags": [
+    "job",
+    "work",
+    "layoff",
+    "laid off",
+    "fired",
+    "unemployed",
+    "promotion",
+    "office",
+    "shift",
+    "calm"
+   ],
+   "about": "staying calm when work and life shake me: layoffs, promotions, ups and downs",
+   "text": "He whose mind is not shaken (when he is) touched by the things of the world (lokadhamma), (but remains) free from sorrow, free from defilement, and secure, this is the highest blessing.",
+   "source": "Sutta Nipāta 267, Mahâmangalasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_267"
+  },
+  {
+   "id": "snp76",
+   "topic": "work",
+   "tags": [
+    "sadhana",
+    "practice",
+    "meditation",
+    "spiritual",
+    "farming",
+    "labour",
+    "labor",
+    "meaningful work",
+    "purpose"
+   ],
+   "about": "my spiritual practice and meaningful work, the inner labour of the mind",
+   "text": "Faith is the seed, penance the rain, understanding my yoke and plough, modesty the pole of the plough, mind the tie, thoughtfulness my ploughshare and goad.",
+   "source": "Sutta Nipāta 76, Kasibhâradvâgasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_76"
+  },
+  {
+   "id": "snp78",
+   "topic": "work",
+   "tags": [
+    "exertion",
+    "hard work",
+    "grind",
+    "hustle",
+    "tired",
+    "keep going",
+    "persevere"
+   ],
+   "about": "keeping going through hard work and exertion without turning back",
+   "text": "Exertion is my beast of burden; carrying (me) to Nibbâna he goes without turning back to the place where having gone one does not grieve.",
+   "source": "Sutta Nipāta 78, Kasibhâradvâgasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_78"
+  },
+  {
+   "id": "dhp168",
+   "topic": "work",
+   "tags": [
+    "lazy",
+    "laziness",
+    "idle",
+    "sleep in",
+    "bed",
+    "wasting time",
+    "unproductive"
+   ],
+   "about": "I feel lazy and idle and waste my days",
+   "text": "Rouse thyself! do not be idle! Follow the law of virtue! The virtuous rests in bliss in this world and in the next.",
+   "source": "Dhammapada 168 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiii-the-world#pp_168"
+  },
+  {
+   "id": "dhp112",
+   "topic": "work",
+   "tags": [
+    "purpose",
+    "meaning",
+    "wasted",
+    "pointless",
+    "weak",
+    "strength"
+   ],
+   "about": "I feel my days are pointless; one strong meaningful day is worth more",
+   "text": "And he who lives a hundred years, idle and weak, a life of one day is better if a man has attained firm strength.",
+   "source": "Dhammapada 112 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_112"
+  },
+  {
+   "id": "dhp282",
+   "topic": "study",
+   "tags": [
+    "study",
+    "studying",
+    "exam",
+    "exams",
+    "test",
+    "tests",
+    "finals",
+    "midterm",
+    "midterms",
+    "grades",
+    "gpa",
+    "class",
+    "classes",
+    "school",
+    "college",
+    "uni",
+    "university",
+    "homework",
+    "assignment",
+    "thesis"
+   ],
+   "about": "studying for exams and assignments; learning grows with steady effort",
+   "text": "Through zeal knowledge is gotten, through lack of zeal knowledge is lost; let a man who knows this double path of gain and loss thus place himself that knowledge may grow.",
+   "source": "Dhammapada 282 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xx-the-way#pp_282"
+  },
+  {
+   "id": "dhp152",
+   "topic": "study",
+   "tags": [
+    "learn",
+    "learning",
+    "skills",
+    "growth",
+    "stuck",
+    "stagnant"
+   ],
+   "about": "I'm not learning or growing, I feel stuck",
+   "text": "A man who has learnt little, grows old like an ox; his flesh grows, but his knowledge does not grow.",
+   "source": "Dhammapada 152 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xi-old-age#pp_152"
+  },
+  {
+   "id": "dhp258",
+   "topic": "study",
+   "tags": [
+    "smart",
+    "stupid",
+    "dumb",
+    "professor",
+    "teacher",
+    "presentation",
+    "speak",
+    "talking"
+   ],
+   "about": "feeling not smart enough; true learning is patience, not talking a lot",
+   "text": "A man is not learned because he talks much; he who is patient, free from hatred and fear, he is called learned.",
+   "source": "Dhammapada 258 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xix-the-just#pp_258"
+  },
+  {
+   "id": "dhp100",
+   "topic": "study",
+   "tags": [
+    "essay",
+    "writing",
+    "paper",
+    "report",
+    "research"
+   ],
+   "about": "writing an essay or paper; one word of sense is better than many",
+   "text": "Even though a speech be a thousand (of words), but made up of senseless words, one word of sense is better, which if a man hears, he becomes quiet.",
+   "source": "Dhammapada 100 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_100"
+  },
+  {
+   "id": "dhp33",
+   "topic": "mind",
+   "tags": [
+    "anxious",
+    "anxiety",
+    "nervous",
+    "shaky",
+    "unsteady"
+   ],
+   "about": "my anxious, shaky, unsteady thoughts",
+   "text": "As a fletcher makes straight his arrow, a wise man makes straight his trembling and unsteady thought, which is difficult to guard, difficult to hold back.",
+   "source": "Dhammapada 33 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_33"
+  },
+  {
+   "id": "dhp35",
+   "topic": "mind",
+   "tags": [
+    "overthinking",
+    "overthink",
+    "racing thoughts",
+    "focus",
+    "can't focus",
+    "cant focus",
+    "adhd",
+    "distracted"
+   ],
+   "about": "my mind races and won't stop overthinking; I can't focus",
+   "text": "It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.",
+   "source": "Dhammapada 35 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_35"
+  },
+  {
+   "id": "dhp39",
+   "topic": "mind",
+   "tags": [
+    "fear",
+    "scared",
+    "afraid",
+    "worried",
+    "worry",
+    "worries",
+    "panic",
+    "dread",
+    "what if"
+   ],
+   "about": "fear and worry about what might happen",
+   "text": "If a man's thoughts are not dissipated, if his mind is not perplexed, if he has ceased to think of good or evil, then there is no fear for him while he is watchful.",
+   "source": "Dhammapada 39 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iii-thought#pp_39"
+  },
+  {
+   "id": "dhp326",
+   "topic": "mind",
+   "tags": [
+    "wandering",
+    "sleep",
+    "insomnia",
+    "can't sleep",
+    "cant sleep",
+    "3am",
+    "spiral",
+    "spiraling"
+   ],
+   "about": "my mind wanders and spirals at night and I can't sleep",
+   "text": "This mind of mine went formerly wandering about as it liked, as it listed, as it pleased; but I shall now hold it in thoroughly, as the rider who holds the hook holds in the furious elephant.",
+   "source": "Dhammapada 326 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_326"
+  },
+  {
+   "id": "dhp2",
+   "topic": "mind",
+   "tags": [
+    "negative",
+    "negativity",
+    "thinking",
+    "mindset",
+    "positive",
+    "happiness",
+    "happy"
+   ],
+   "about": "stuck in negative thinking; my thoughts shape how I feel",
+   "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.",
+   "source": "Dhammapada 2 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_2"
+  },
+  {
+   "id": "dhp205",
+   "topic": "mind",
+   "tags": [
+    "peace",
+    "quiet",
+    "calm",
+    "noise",
+    "alone time",
+    "solitude",
+    "need a break"
+   ],
+   "about": "I just need peace, quiet and calm away from the noise",
+   "text": "He who has tasted the sweetness of solitude and tranquillity, is free from fear and free from sin, while he tastes the sweetness of drinking in the law.",
+   "source": "Dhammapada 205 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_205"
+  },
+  {
+   "id": "dhp5",
+   "topic": "anger",
+   "tags": [
+    "hate",
+    "hatred",
+    "enemy",
+    "enemies",
+    "revenge",
+    "grudge",
+    "resent",
+    "resentment",
+    "bitter"
+   ],
+   "about": "I hate someone and want revenge; I hold a grudge",
+   "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+   "source": "Dhammapada 5 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_5"
+  },
+  {
+   "id": "dhp222",
+   "topic": "anger",
+   "tags": [
+    "angry",
+    "anger",
+    "mad",
+    "rage",
+    "temper",
+    "pissed",
+    "furious",
+    "snapped",
+    "yelled",
+    "lose my temper"
+   ],
+   "about": "I get angry and lose my temper",
+   "text": "He who holds back rising anger like a rolling chariot, him I call a real driver; other people are but holding the reins.",
+   "source": "Dhammapada 222 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_222"
+  },
+  {
+   "id": "dhp223",
+   "topic": "anger",
+   "tags": [
+    "liar",
+    "lied",
+    "greedy",
+    "mean",
+    "toxic",
+    "rude",
+    "bully",
+    "bullied"
+   ],
+   "about": "someone was mean, greedy or lied to me",
+   "text": "Let a man overcome anger by love, let him overcome evil by good; let him overcome the greedy by liberality, the liar by truth!",
+   "source": "Dhammapada 223 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_223"
+  },
+  {
+   "id": "dhp133",
+   "topic": "anger",
+   "tags": [
+    "argument",
+    "argue",
+    "arguing",
+    "fight",
+    "fighting",
+    "harsh",
+    "insulted",
+    "said something",
+    "shouted"
+   ],
+   "about": "we had a fight and said harsh words to each other",
+   "text": "Do not speak harshly to anybody; those who are spoken to will answer thee in the same way. Angry speech is painful, blows for blows will touch thee.",
+   "source": "Dhammapada 133 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-x-punishment#pp_133"
+  },
+  {
+   "id": "dhp197",
+   "topic": "anger",
+   "tags": [
+    "hate me",
+    "haters",
+    "hated",
+    "drama",
+    "enemies"
+   ],
+   "about": "people hate me or there is drama and hostility around me",
+   "text": "Let us live happily then, not hating those who hate us! among men who hate us let us dwell free from hatred!",
+   "source": "Dhammapada 197 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_197"
+  },
+  {
+   "id": "dhp252",
+   "topic": "anger",
+   "tags": [
+    "roommate",
+    "roommates",
+    "annoying",
+    "judge",
+    "judging",
+    "judgmental",
+    "blame",
+    "their fault"
+   ],
+   "about": "I keep noticing everyone else's faults, like my annoying roommate",
+   "text": "The fault of others is easily perceived, but that of oneself is difficult to perceive; a man winnows his neighbour's faults like chaff, but his own fault he hides, as a cheat hides the bad die from the gambler.",
+   "source": "Dhammapada 252 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xviii-impurity#pp_252"
+  },
+  {
+   "id": "snp147",
+   "topic": "anger",
+   "tags": [
+    "betrayed",
+    "betrayal",
+    "deceived",
+    "cheat",
+    "cheated",
+    "backstab"
+   ],
+   "about": "I was deceived or betrayed and I want to wish them harm",
+   "text": "Let no one deceive another, let him not despise (another) in any place, let him not out of anger or resentment wish harm to another.",
+   "source": "Sutta Nipāta 147, Mettasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/i-uragavagga#pp_147"
+  },
+  {
+   "id": "snp593",
+   "topic": "grief",
+   "tags": [
+    "grief",
+    "grieving",
+    "died",
+    "death",
+    "passed away",
+    "passed",
+    "funeral",
+    "lost my",
+    "rip",
+    "miss them",
+    "mourning"
+   ],
+   "about": "grieving someone who died",
+   "text": "He who has drawn out the arrow and is not dependent (on anything) will obtain peace of mind; he who has overcome all sorrow will become free from sorrow, and blessed (nibbuta).",
+   "source": "Sutta Nipāta 593, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_593"
+  },
+  {
+   "id": "snp584",
+   "topic": "grief",
+   "tags": [
+    "crying",
+    "cry",
+    "tears",
+    "sobbing",
+    "sad",
+    "sadness",
+    "heartache"
+   ],
+   "about": "I can't stop crying and grieving",
+   "text": "Not from weeping nor from grieving will any one obtain peace of mind; (on the contrary), the greater his pain will be, and his body will suffer.",
+   "source": "Sutta Nipāta 584, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_584"
+  },
+  {
+   "id": "snp592",
+   "topic": "grief",
+   "tags": [
+    "sorrow",
+    "complaining",
+    "lamenting",
+    "hurt",
+    "wound"
+   ],
+   "about": "carrying sorrow and pain like an arrow stuck in me",
+   "text": "He who seeks his own happiness should draw out his arrow (which is) his lamentation, and complaint, and grief.",
+   "source": "Sutta Nipāta 592, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_592"
+  },
+  {
+   "id": "snp577",
+   "topic": "grief",
+   "tags": [
+    "impermanent",
+    "nothing lasts",
+    "everything ends",
+    "pet",
+    "dog",
+    "cat",
+    "illness"
+   ],
+   "about": "accepting that everything ends, even the lives of those I love",
+   "text": "As all earthen vessels made by the potter end in being broken, so is the life of mortals.",
+   "source": "Sutta Nipāta 577, Sallasutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/iii-mahavagga#pp_577"
+  },
+  {
+   "id": "dhp151",
+   "topic": "grief",
+   "tags": [
+    "legacy",
+    "memory",
+    "remember",
+    "remembering",
+    "good person"
+   ],
+   "about": "remembering the goodness of someone who is gone",
+   "text": "The brilliant chariots of kings are destroyed, the body also approaches destruction, but the virtue of good people never approaches destruction,--thus do the good say to the good.",
+   "source": "Dhammapada 151 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xi-old-age#pp_151"
+  },
+  {
+   "id": "dhp160",
+   "topic": "self",
+   "tags": [
+    "self worth",
+    "self-worth",
+    "worthless",
+    "not enough",
+    "not good enough",
+    "confidence",
+    "insecure",
+    "validation"
+   ],
+   "about": "I feel not good enough and look to others for validation",
+   "text": "Self is the lord of self, who else could be the lord? With self well subdued, a man finds a lord such as few can find.",
+   "source": "Dhammapada 160 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xii-self#pp_160"
+  },
+  {
+   "id": "dhp365",
+   "topic": "self",
+   "tags": [
+    "jealous",
+    "jealousy",
+    "envy",
+    "envious",
+    "comparing",
+    "compare",
+    "comparison",
+    "instagram",
+    "social media",
+    "everyone else"
+   ],
+   "about": "comparing myself with others on social media and feeling envious",
+   "text": "Let him not despise what he has received, nor ever envy others: a mendicant who envies others does not obtain peace of mind.",
+   "source": "Dhammapada 365 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxv-the-bhikshu-mendicant#pp_365"
+  },
+  {
+   "id": "dhp228",
+   "topic": "self",
+   "tags": [
+    "criticized",
+    "judged",
+    "hate comments",
+    "what people think",
+    "reputation",
+    "embarrassed",
+    "embarrassing"
+   ],
+   "about": "worried what people think of me; feeling judged or criticized",
+   "text": "There never was, there never will be, nor is there now, a man who is always blamed, or a man who is always praised.",
+   "source": "Dhammapada 228 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvii-anger#pp_228"
+  },
+  {
+   "id": "dhp80",
+   "topic": "self",
+   "tags": [
+    "improve",
+    "glow up",
+    "growth"
+   ],
+   "about": "I want to change and shape myself into a better person",
+   "text": "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.",
+   "source": "Dhammapada 80 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_80"
+  },
+  {
+   "id": "dhp172",
+   "topic": "self",
+   "tags": [
+    "regret",
+    "mistake",
+    "mistakes",
+    "messed up",
+    "screwed up",
+    "past",
+    "guilt",
+    "guilty",
+    "shame",
+    "ashamed",
+    "sober",
+    "sobriety"
+   ],
+   "about": "regret and guilt about my past mistakes; starting over",
+   "text": "He who formerly was reckless and afterwards became sober, brightens up this world, like the moon when freed from clouds.",
+   "source": "Dhammapada 172 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiii-the-world#pp_172"
+  },
+  {
+   "id": "dhp103",
+   "topic": "self",
+   "tags": [
+    "failure",
+    "failed",
+    "fail",
+    "winning",
+    "losing",
+    "win",
+    "lose",
+    "competition",
+    "rejected"
+   ],
+   "about": "I failed or lost; the real victory is over myself",
+   "text": "If one man conquer in battle a thousand times thousand men, and if another conquer himself, he is the greatest of conquerors.",
+   "source": "Dhammapada 103 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-viii-the-thousands#pp_103"
+  },
+  {
+   "id": "dhp50",
+   "topic": "self",
+   "tags": [
+    "drama",
+    "their problem",
+    "focus on myself"
+   ],
+   "about": "stop focusing on what others did wrong and look at my own path",
+   "text": "Not the perversities of others, not their sins of commission or omission, but his own misdeeds and negligences should a sage take notice of.",
+   "source": "Dhammapada 50 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-iv-flowers#pp_50"
+  },
+  {
+   "id": "dhp199",
+   "topic": "money",
+   "tags": [
+    "money",
+    "broke",
+    "rent",
+    "bills",
+    "debt",
+    "loan",
+    "loans",
+    "salary",
+    "paycheck",
+    "rich",
+    "poor",
+    "finances",
+    "savings",
+    "greed",
+    "greedy"
+   ],
+   "about": "money worries: rent, bills, debt, and the greed around me",
+   "text": "Let us live happily then, free from greed among the greedy! among men who are greedy let us dwell free from greed!",
+   "source": "Dhammapada 199 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_199"
+  },
+  {
+   "id": "dhp216",
+   "topic": "money",
+   "tags": [
+    "greed",
+    "want more",
+    "materialistic",
+    "luxury",
+    "expensive",
+    "afford"
+   ],
+   "about": "always wanting more money and things",
+   "text": "From greed comes grief, from greed comes fear; he who is free from greed knows neither grief nor fear.",
+   "source": "Dhammapada 216 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xvi-pleasure#pp_216"
+  },
+  {
+   "id": "dhp198",
+   "topic": "health",
+   "tags": [
+    "sick",
+    "ill",
+    "illness",
+    "health",
+    "hospital",
+    "doctor",
+    "injury",
+    "injured",
+    "covid",
+    "flu"
+   ],
+   "about": "I'm sick or unwell, or worried about my health",
+   "text": "Let us live happily then, free from ailments among the ailing! among men who are ailing let us dwell free from ailments!",
+   "source": "Dhammapada 198 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_198"
+  },
+  {
+   "id": "dhp204h",
+   "topic": "health",
+   "tags": [
+    "health",
+    "healthy",
+    "gym",
+    "fitness",
+    "weight",
+    "diet"
+   ],
+   "about": "my health and body; being content with what I have",
+   "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
+   "source": "Dhammapada 204 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xv-happiness#pp_204"
+  },
+  {
+   "id": "dhp61",
+   "topic": "friends",
+   "tags": [
+    "lonely",
+    "loneliness",
+    "alone",
+    "no friends",
+    "isolated",
+    "left out"
+   ],
+   "about": "I feel lonely and have no one to walk with",
+   "text": "If a traveller does not meet with one who is his better, or his equal, let him firmly keep to his solitary journey; there is no companionship with a fool.",
+   "source": "Dhammapada 61 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-v-the-fool#pp_61"
+  },
+  {
+   "id": "dhp328",
+   "topic": "friends",
+   "tags": [
+    "friend",
+    "friends",
+    "best friend",
+    "bestie",
+    "companion",
+    "company",
+    "friendship"
+   ],
+   "about": "finding a good friend to walk through life with",
+   "text": "If a man find a prudent companion who walks with him, is wise, and lives soberly, he may walk with him, overcoming all dangers, happy, but considerate.",
+   "source": "Dhammapada 328 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xxiii-the-elephant#pp_328"
+  },
+  {
+   "id": "dhp78",
+   "topic": "friends",
+   "tags": [
+    "bad friends",
+    "bad influence",
+    "peer pressure",
+    "toxic friends",
+    "wrong crowd"
+   ],
+   "about": "my friends are a bad influence on me",
+   "text": "Do not have evil-doers for friends, do not have low people for friends: have virtuous people for friends, have for friends the best of men.",
+   "source": "Dhammapada 78 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_78"
+  },
+  {
+   "id": "snp254",
+   "topic": "friends",
+   "tags": [
+    "fake friends",
+    "friend",
+    "friendship",
+    "falling out"
+   ],
+   "about": "fake friends who look for my faults; what a true friend is",
+   "text": "He is not a friend who always eagerly suspects a breach and looks out for faults; but he with whom he dwells as a son at the breast (of his mother), he is indeed a friend that cannot be severed (from him) by others.",
+   "source": "Sutta Nipāta 254, Hirisutta · tr. V. Fausbøll, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/ii-kulavagga#pp_254"
+  },
+  {
+   "id": "dhp82",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Wise people, after they have listened to the laws, become serene, like a deep, smooth, and still lake.",
+   "source": "Dhammapada 82 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_82"
+  },
+  {
+   "id": "dhp183",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Not to commit any sin, to do good, and to purify one's mind, that is the teaching of (all) the Awakened.",
+   "source": "Dhammapada 183 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-xiv-the-buddha-the-awakened#pp_183"
+  },
+  {
+   "id": "dhp83",
+   "topic": "general",
+   "tags": [],
+   "about": "",
+   "text": "Good people walk on whatever befall, the good do not prattle, longing for pleasure; whether touched by happiness or sorrow wise people never appear elated or depressed.",
+   "source": "Dhammapada 83 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-vi-the-wise-man-pandita#pp_83"
+  },
+  {
+   "id": "mara-dhp129",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "All men tremble at punishment, all men fear death; remember that you are like unto them, and do not kill, nor cause slaughter.",
+   "source": "Dhammapada 129 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-x-punishment#pp_129"
+  },
+  {
+   "id": "mara-dhp5",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+   "source": "Dhammapada 5 · tr. F. Max Müller, 1881",
+   "link": "https://sacred-texts.com/book/the-dhammapada-and-the-sutta-nipata/chapter-i-the-twin-verses#pp_5"
+  },
+  {
+   "id": "mara-vajra14",
+   "topic": "mara",
+   "tags": [],
+   "about": "",
+   "text": "…when my limbs and body were rent asunder, had I not been oblivious to such arbitrary ideas as an entity, a being, a living being, or a personality, there would have originated within my mind, feelings of anger and resentment.",
+   "source": "The Diamond Sutra, ch. XIV (the Buddha remembering the Prince of Kalinga) · tr. William Gemmell, 1912",
+   "link": "https://www.gutenberg.org/ebooks/64623"
+  }
+ ]
+};
 const $=id=>document.getElementById(id);
 const SKYQ='Three things cannot be hidden: the sun, the moon, and the truth.';
 const fo=el=>{syncInert();el.focus({preventScroll:true});};
@@ -134,22 +1580,7 @@ const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 const STEP=2,TAU=Math.PI*2,D2R=Math.PI/180;
 let W,H,cx,fs,cw,lh,drops=[],B=null,wl,wr,qTop=0;
 let state='ask',p=0,t0=0,parts=[],bAlpha=0,bStart=0,typed=false,typeTimer=0,qi=-1,pi=-1;
-let wA=1,sA=0,speed=1,sky=null,deck=[],dStop=null,skipType=null;
-
-/* ---------- no-trouble detection ---------- */
-function untroubled(raw){
-  const s=raw.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
-  if(!s||s.length>80||/\bbut\b|\bexcept\b/.test(s))return false;
-  const T="(?:problems?|troubles?|worries|worry|issues?|concerns?|complaints?|stress|burdens?)";
-  return [
-    new RegExp(`^(?:i )?(?:have |got |ve got |'ve got )?(?:absolutely |really )?(?:no|zero|none|not any|not a single)(?: real| big)? ${T}`),
-    new RegExp(`^i (?:don't|dont|do not) (?:really )?(?:have|got) (?:any )?(?:real )?${T}`),
-    new RegExp(`^(?:there (?:are|is) )?(?:no|none|nothing)(?: ${T})?(?: (?:at all|really|today|right now|here|to report|on my mind|wrong|bothering me))?$`),
-    /^(?:nope|nah|nada|zero|nothing|none|no|n a|na)$/,
-    /^(?:i'm|im|i am|all|everything is|everything's|life is|life's|feeling|i feel)(?: totally| really| actually| pretty| very| so)? (?:fine|good|great|okay|ok|well|happy|content|at peace|peaceful|alright|all right|calm|blessed|chill)\b/,
-    /^(?:all good|no worries|all is well|not really|can't think of any(?:thing)?|cant think of any(?:thing)?|nothing's wrong|nothing is wrong|i'm carefree|carefree)\b/
-  ].some(r=>r.test(s));
-}
+let wA=1,sA=0,speed=1,sky=null,deck=[],dStop=null,skipType=null,mara=false,red=0,maraGone=false;
 
 /* ---------- waterfall ---------- */
 function mkDrop(x,y){
@@ -357,11 +1788,72 @@ function typeOut(text,done,el=qt){
 }
 function clearQ(){clearTimeout(typeTimer);skipType=null;q.classList.remove('on');[qa,qp,a1,a2].forEach(e=>e.classList.remove('on'));}
 
-function release(){
+/* ---------- passage library + matching ---------- */
+let LIB=LIB0.passages,recent=[],EMB=null,NOTHV=null,picked=null,care=false;
+const NOTHING_PROTOS=["nothing","I have nothing going on right now","nothing much, I'm chilling","I'm fine, all good","no problems at all","I'm okay honestly","life is good, nothing to complain about","bro I got nothing"];
+const CRISIS=/\b(kill(ing)? ?my ?self|kms|suicid\w*|end(ing)? (it all|my life|my own life)|take my (own )?life|want(ed)? to die|wanna die|wish i (was|were) dead|better off dead|don'?t want to (live|be alive|be here anymore|exist|wake up)|no reason to live|not worth living|self[- ]?harm\w*|hurt(ing)? ?my ?self|cut(ting)? ?my ?self|unalive)\b/;
+const HARM=new RegExp("\\b(i|i'll|ill|i will|i'm going to|im going to|i am going to|i'm gonna|im gonna|gonna|i want to|i wanna|wanna|want to|going to|i could|i'd|id|i would|i'm about to|im about to|about to|plan to|planning to|i might|i swear i'll|i swear ill|i'll fucking|ill fucking)\\s+(really\\s+|literally\\s+|actually\\s+|just\\s+|fucking\\s+|go\\s+)?(kill|murder|stab|shoot|strangle|choke|poison|beat up|beat the shit out of|beat the crap out of|punch|hurt|harm|attack|slap)\\b(?!\\s+(myself|my ?self|me\\b|it\\b|time\\b|for\\b|two birds|this (deadline|exam|test|essay|assignment|project|presentation|interview|workout|game|level|problem|task|issue)|the (exam|test|interview|deadline|presentation|game|show|competition|gym|workout|level|problem|task|issue)|my (exam|test|interview|deadline|presentation|workout|goals?|game|time|sleep|chances|shot)|(a|your) shot|(a|the) (wall|pillow|bag|punching bag|door|video|photo|film|movie|scene|clock|ball)|up\\b))");
+const HARM2=/\b((he|she|they|you|my \w+|that \w+) (deserves?|should) (to )?die|hope (he|she|they|you) (dies?|gets? hurt)|wish (he|she|they|you) (was|were) dead)\b/;
+const norm=s=>' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9'\- ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+function kw(p,t){let s=0;for(const g of p.tags){const k=g.toLowerCase();
+  if(t.includes(' '+k+' '))s+=k.includes(' ')?1.5:1;
+  else if(!k.includes(' ')&&(t.includes(' '+k+'s ')||t.includes(' '+k+"'s ")))s+=.8;}return s;}
+function sem(v,p){if(!v||!p.vec)return 0;let d=0;for(let i=0;i<v.length;i++)d+=v[i]*p.vec[i];return Math.max(0,d-.22)*4;}
+async function embed1(t){if(!EMB)return null;try{return (await Promise.race([EMB([t]),new Promise(r=>setTimeout(()=>r(null),1500))]))?.[0]||null;}catch(e){return null;}}
+function noneByWords(raw){
+  let s=norm(raw).replace(/ (bro|bruh|dude|man|lol|lmao|haha+|honestly|tbh|ngl|fr|idk|like|just|um+|uh+|so|yeah|yea|ya|hmm+|literally|actually|really|rn|atm|today|tonight|currently|right now|at the moment|for now|tho|though|yet|pretty|totally|ok so|okay so) /g,' ').replace(/ (bro|dude|lol|tbh|fr|rn|ngl) /g,' ').trim();
+  s=s.replace(/^(i'?m|im|i am)\b/,'im').replace(/\s+/g,' ');
+  if(!s)return true;
+  if(raw.length>90||/\b(but|except|although|however)\b/.test(s))return false;
+  return [/^(nothing|none|nada|zilch|zero|nope|nah+|na|no|nm|nmu|n a|not much|not really|nothing much|nothing new|nothing special)$/,
+    /^(i )?(have|got|ve got|'ve got)? ?(nothing|no problems?|no troubles?|no worries|no issues?|zero problems?)( going on| to say| to report| on my mind| bothering me| wrong| at all| here)?$/,
+    /^i (don'?t|dont|do not) have (any|anything)( going on| to say| on my mind| problems?| troubles?| worries| issues?)?$/,
+    /^(there'?s |there is )?(nothing|no problems?|no troubles?)( going on| wrong| to worry about)?$/,
+    /^im (good|fine|okay|ok|great|chill|chilling|chillin|vibing|alright|all right|all good|happy|content|at peace|peaceful|well|blessed|set|all set|doing good|doing fine|doing well|doing great|doing okay)$/,
+    /^(all good|all is well|all set|all chill|everything('?s| is) (fine|good|great|okay|ok)|life('?s| is) good|cant complain|can'?t complain|no complaints|good vibes|just vibing|vibing|chilling|chillin|carefree)$/
+  ].some(r=>r.test(s));
+}
+async function decide(text){
+  const t=norm(text);
+  if(CRISIS.test(t))return {kind:'care'};
+  if(HARM.test(t)||HARM2.test(t))return {kind:'mara'};
+  if(noneByWords(text))return {kind:'none'};
+  const v=await embed1(text);
+  const hits=LIB.map(p=>p.topic==='general'||p.topic==='mara'?0:kw(p,t));
+  if(v&&NOTHV&&text.length<80&&!hits.some(h=>h>0)){let m=0;for(const n of NOTHV){let d=0;for(let i=0;i<v.length;i++)d+=v[i]*n[i];m=Math.max(m,d);}if(m>.72)return {kind:'none'};}
+  const topicHit={};LIB.forEach((p,i)=>{topicHit[p.topic]=Math.max(topicHit[p.topic]||0,hits[i]);});
+  const sc=LIB.map((p,i)=>p.topic==='general'||p.topic==='mara'?-1:hits[i]+.35*(topicHit[p.topic]||0)+sem(v,p));
+  const best=Math.max(...sc);
+  let pool=best<.6?LIB.filter(p=>p.topic==='general'):LIB.filter((p,i)=>sc[i]>=best-.3&&sc[i]>0);
+  const fresh=pool.filter(p=>!recent.includes(p.id));if(fresh.length)pool=fresh;
+  const p=pool[Math.random()*pool.length|0];
+  recent.push(p.id);if(recent.length>10)recent.shift();
+  return {kind:'quote',p};
+}
+async function loadLib(){
+  try{const r=await fetch('passages.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(Array.isArray(j.passages)&&j.passages.length){LIB=j.passages;if(EMB)await embedLib();}}}catch(e){}
+}
+async function embedLib(){
+  const vs=await EMB(LIB.map(p=>p.about||p.text));LIB.forEach((p,i)=>p.vec=vs[i]);
+  NOTHV=await EMB(NOTHING_PROTOS);
+}
+async function loadModel(){
+  try{
+    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+    T.env.allowLocalModels=false;
+    const ex=await T.pipeline('feature-extraction','Xenova/all-MiniLM-L6-v2',{dtype:'q8'});
+    const f=async a=>(await ex(a,{pooling:'mean',normalize:true})).tolist();
+    EMB=f;await embedLib();
+  }catch(e){EMB=null;}
+}
+loadLib().then(()=>setTimeout(loadModel,1200));
+
+async function release(){
   const text=ta.value.trim();
   if(!text){hint.textContent='Write anything, even a single word.';ta.focus();return;}
-  dStop&&dStop();hint.textContent='';
-  const none=untroubled(text);
+  if(state!=='ask')return;
+  dStop&&dStop();hint.textContent='';state='thinking';
+  const d=await Promise.race([decide(text),new Promise(r=>setTimeout(()=>r(null),1800))])||await (async()=>{const e=EMB;EMB=null;const x=await decide(text);EMB=e;return x;})();
   const r=ta.getBoundingClientRect(),f=17,ccw=f*.6,max=Math.max(8,(r.width-24)/ccw|0);
   const lines=[];
   text.split('\n').forEach(l=>{l=l.trim();if(!l)return;while(l.length>max){let k=l.lastIndexOf(' ',max);if(k<1)k=max;lines.push(l.slice(0,k));l=l.slice(k).trim();}lines.push(l);});
@@ -370,21 +1862,46 @@ function release(){
   shown.forEach((l,li)=>{const x0=cx-l.length*ccw/2;[...l].forEach((ch,ci)=>{if(ch===' ')return;
     parts.push({ch,x:x0+ci*ccw,y:top+li*f*1.6,vx:(Math.random()-.5)*50,vy:-Math.random()*70,d:.25+Math.random()*.6+li*.1});});});
   form.classList.add('gone');ta.blur();
-  t0=performance.now()/1000;typed=false;bAlpha=0;
-  if(none){state='invite';textOnly();}
+  t0=performance.now()/1000;typed=false;bAlpha=0;care=d.kind==='care';mara=d.kind==='mara';maraGone=false;picked=d.p||null;
+  if(d.kind==='none'){state='invite';textOnly();}
   else{
-    if(!deck.length){deck=[...POSES.keys()].sort(()=>Math.random()-.5);if(deck[0]===pi)deck.push(deck.shift());}
-    pi=deck.shift();const n=pi;
-    buildBuddha(POSES[n].k);state='release';
+    if(mara){buildBuddha('mara');B.cells.forEach(c=>c.d*=.45);state='release';return;}
+    if(care)pi=0;
+    else{if(!deck.length){deck=[...POSES.keys()].sort(()=>Math.random()-.5);if(deck[0]===pi)deck.push(deck.shift());}pi=deck.shift();}
+    buildBuddha(POSES[pi].k);state='release';
   }
 }
 function showQuote(){
-  let n;do n=Math.random()<.5?0:(Math.random()*QUOTES.length|0);while(n===qi&&QUOTES.length>1);qi=n;
-  const {t,a}=QUOTES[n];
-  qa.textContent=a;qp.textContent=POSES[pi].n;a2.hidden=true;a1.hidden=false;
-  q.classList.add('on');
-  say(`The waterfall parts around a Buddha drawn in keyboard characters: ${POSES[pi].n}. ${t} ${a}.`);
-  typeOut(t,()=>{qa.classList.add('on');qp.classList.add('on');a1.classList.add('on');fo($('again'));});
+  a2.hidden=true;a1.hidden=false;q.classList.add('on');
+  qa.style.color=care?'var(--cream)':'';$('again').textContent=care?'Go back':'Set down something else';
+  if(mara){
+    const ms=LIB.filter(x=>x.topic==='mara'),p=ms[Math.random()*ms.length|0]||LIB[0];
+    qa.textContent=p.source;
+    if(p.link&&/^https:\/\//.test(p.link)){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.textContent='read it in context';qa.append(document.createTextNode(' · '),a);}
+    qp.textContent='The Buddha touches the earth, and Māra is gone. If you feel you might hurt someone, step away and call or text 988.';
+    say(`Māra appears in the waterfall, then the Buddha touches the earth and Māra is gone. ${p.text} ${p.source}. If you feel you might hurt someone, step away and call or text 988.`);
+    typeOut(p.text,()=>{qa.classList.add('on');qp.classList.add('on');a1.classList.add('on');fo($('again'));});
+    return;
+  }
+  if(care){
+    const msg='You matter, and you do not have to carry this alone.';
+    qa.textContent='';
+    const l1=document.createElement('span');l1.textContent='If you are thinking about hurting yourself or ending your life, please reach out right now: call or text ';
+    const n=document.createElement('a');n.href='tel:988';n.textContent='988';
+    const l2=document.createElement('span');l2.textContent=' (Suicide & Crisis Lifeline, US). Outside the US, find a local line at ';
+    const h=document.createElement('a');h.href='https://findahelpline.com';h.target='_blank';h.rel='noopener';h.textContent='findahelpline.com';
+    qa.append(l1,n,l2,h,document.createTextNode('.'));
+    qp.textContent='If you are in immediate danger, call your local emergency number.';
+    say(msg+' '+qa.textContent+' '+qp.textContent);
+    typeOut(msg,()=>{qa.classList.add('on');qp.classList.add('on');a1.classList.add('on');fo($('again'));});
+    return;
+  }
+  const p=picked||LIB.find(x=>x.topic==='general');
+  qa.textContent=p.source;
+  if(p.link&&/^https:\/\//.test(p.link)){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener';a.textContent='read it in context';qa.append(document.createTextNode(' · '),a);}
+  qp.textContent=POSES[pi].n;
+  say(`The waterfall parts around a Buddha drawn in keyboard characters: ${POSES[pi].n}. ${p.text} ${p.source}.`);
+  typeOut(p.text,()=>{qa.classList.add('on');qp.classList.add('on');a1.classList.add('on');fo($('again'));});
 }
 function showInvite(){
   qa.textContent='';qp.textContent='';a1.hidden=true;a2.hidden=false;q.classList.add('on');
@@ -462,13 +1979,23 @@ function webSpeech(){
 }
 addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(()=>{layout();if(sky)buildBand();},120);});
 
-function backToAsk(){state='ask';p=0;bAlpha=0;B=null;setObstacles([]);ta.value='';form.classList.remove('gone');fo(ta);}
+function backToAsk(){mara=false;maraGone=false;red=0;state='ask';p=0;bAlpha=0;B=null;setObstacles([]);ta.value='';form.classList.remove('gone');fo(ta);}
 
 let last=performance.now()/1000;
 function frame(){
   const now=performance.now()/1000,dt=Math.min(.05,now-last);last=now;
   const t=now-t0;
-  if(state==='release'){
+  if(state==='release'&&mara){
+    p=ease((t-1)/2.4);
+    if(!maraGone){red=ease((t-.4)/1.6);
+      if(t>2.2&&bAlpha===0){bAlpha=1;bStart=now;}
+      if(t>6.6){maraGone=true;
+        const cs=B.cells.filter(c=>c.k!=='i'&&(now-bStart-c.d)>0);
+        for(let i=0;i<cs.length&&i<2200;i++){const c=cs[i];parts.push({ch:c.g,x:c.x,y:c.y,s:B.bfs,vx:(Math.random()-.5)*90,vy:-Math.random()*60,d:t+Math.random()*.7,a:1});}
+        pi=0;buildBuddha('seated');bStart=now+.9;}
+    }else red=1-ease((t-6.6)/2.6);
+    if(t>10&&!typed){typed=true;showQuote();state='shown';}
+  }else if(state==='release'){
     p=ease((t-1)/2.4);
     if(t>2.6&&bAlpha===0){bAlpha=1;bStart=now;B.cells.forEach(c=>c.g=rk(SET[c.k]));}
     if(t>5.6&&!typed){typed=true;showQuote();state='shown';}
@@ -476,7 +2003,7 @@ function frame(){
     p=ease((t-.8)/2);
     if(t>2.2&&!typed){typed=true;showInvite();}
   }else if(state==='reset'){
-    bAlpha=bAlpha>0?Math.max(.0001,1-ease(t/1.6)):0;p=Math.min(p,1-ease((t-.6)/1.8));
+    red=Math.min(red,1-ease(t/1.2));bAlpha=bAlpha>0?Math.max(.0001,1-ease(t/1.6)):0;p=Math.min(p,1-ease((t-.6)/1.8));
     if(t>2.4)backToAsk();
   }else if(state==='dive'){
     const k=ease(t/2.6);p=Math.min(p,1-ease(t/1.2));speed=1+k*9;wA=1-k;sA=ease((t-1)/2.2);
@@ -486,8 +2013,10 @@ function frame(){
     sA=1-ease(t/1.6);wA=ease((t-.6)/1.6);
     if(t>2.2){sA=0;wA=1;backToAsk();}
   }
-  ctx.globalAlpha=1;ctx.fillStyle='#0b2a1c';ctx.fillRect(0,0,W,H);
-  const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(6,24,15,.55)');gr.addColorStop(.25,'rgba(6,24,15,0)');gr.addColorStop(.85,'rgba(6,24,15,0)');gr.addColorStop(1,'rgba(6,24,15,.5)');
+  const mix=(a,b)=>Math.round(a+(b-a)*red);
+  ctx.globalAlpha=1;ctx.fillStyle=`rgb(${mix(11,62)},${mix(42,9)},${mix(28,24)})`;ctx.fillRect(0,0,W,H);
+  const sh=`${mix(6,30)},${mix(24,3)},${mix(15,10)}`;
+  const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgba(${sh},.55)`);gr.addColorStop(.25,`rgba(${sh},0)`);gr.addColorStop(.85,`rgba(${sh},0)`);gr.addColorStop(1,`rgba(${sh},.5)`);
   ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
   if(sA>0){ctx.globalAlpha=sA;ctx.fillStyle='#04140c';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3ead2';drawSpace(now);}
   // waterfall
@@ -516,8 +2045,9 @@ function frame(){
     }
   }
   if(parts.length){
-    ctx.font='17px "Space Mono", monospace';
+    let lf=17;ctx.font='17px "Space Mono", monospace';
     for(const o of parts){
+      const fz=o.s||17;if(fz!==lf){lf=fz;ctx.font=fz+'px "Space Mono", monospace';}
       const lt=t-o.d;let a=1;
       if(lt>0){o.vy+=reduce?0:760*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;a=reduce?1-lt:1-Math.max(0,lt-.5)/1.3;}
       o.a=a;if(a<=0)continue;ctx.globalAlpha=a;ctx.fillText(o.ch,o.x,o.y);
