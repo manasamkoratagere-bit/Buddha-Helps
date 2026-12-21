@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddha Helps</title>
+<meta name="claude:search" content="A meditative web experience where a waterfall of cream keyboard characters pours down a deep green screen. You write what is troubling you, the words fall away into the stream, and the waterfall parts around a seated Buddha drawn entirely in monospace characters. The Buddha appears in one of four poses and a line from the Diamond Sutra types itself out beneath. Saying you have no troubles invites you to enter the waterfall, which opens onto a view of Earth on its orbit around the Sun on today's date, with the Milky Way behind. ASCII art, text waterfall, digital rain, mindfulness page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a1c;--deep:#06180f;--cream:#f3ead2;--dim:rgba(243,234,210,.62)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 "Space Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+canvas{position:fixed;inset:0;display:block}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<style>
+#snd{position:fixed;top:14px;right:14px;z-index:5;min-height:44px;padding:0 14px;font-size:13px;background:rgba(6,24,15,.7)}
+#snd[aria-pressed=false]{opacity:.7}
+</style>
+<audio id="bgm" src="buddhas-flute.mp3" loop preload="none"></audio>
+
+
+<style>
+#ask{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 32px));padding:28px 26px 24px;background:rgba(6,24,15,.86);border:1px solid rgba(243,234,210,.22);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:opacity .6s}
+#ask.gone{opacity:0;pointer-events:none}
+#ask h1{margin:0 0 8px;font-size:clamp(26px,5vw,36px);line-height:1.05;font-weight:700}
+#ask p{margin:0 0 16px;color:var(--dim);font-size:15px}
+#t{display:block;width:100%;min-height:150px;resize:vertical;padding:12px 14px;font-size:16px;line-height:1.6;background:rgba(243,234,210,.06);border:1px solid rgba(243,234,210,.3);border-radius:2px}
+#t::placeholder{color:rgba(243,234,210,.38)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.row small{color:var(--dim);font-size:13px}
+#mic[aria-pressed=true]{background:rgba(243,234,210,.16)}
+.btn{min-height:44px;padding:0 20px;background:var(--cream);color:var(--deep);border:0;border-radius:2px;font-weight:700;cursor:pointer}
+.btn:hover{background:#fff}
+#hint{min-height:1.2em;margin:8px 0 0!important;font-size:13px!important}
+</style>
+<form id="ask" autocomplete="off">
+  <h1>What are you carrying?</h1>
+  <p>List your troubles, one per line. Nothing is saved or sent anywhere.</p>
+  <label for="t" class="sr">Your troubles</label>
+  <textarea id="t" placeholder="the deadline I keep putting off&#10;that conversation I'm dreading&#10;not sleeping enough"></textarea>
+  <p id="hint" aria-live="polite"></p>
+  <div class="row"><small>Ctrl / ⌘ + Enter to let it fall · Enter skips typing · Esc goes back</small><span style="display:flex;gap:10px"><button id="mic" class="btn ghost" type="button" aria-pressed="false" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:6px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micl">Dictate</span></button><button class="btn" type="submit">Let it fall</button></span></div>
+</form>
+
+<style>
+#q{position:fixed;left:50%;transform:translateX(-50%);width:min(660px,calc(100vw - 32px));text-align:center;opacity:0;transition:opacity .8s;pointer-events:none}
+#q.on{opacity:1;pointer-events:auto}
+#qt{margin:0;font-size:clamp(15px,2.1vw,19px);line-height:1.6;min-height:3.2em;text-shadow:0 0 12px var(--bg),0 0 4px var(--bg)}
+#qt .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--cream);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#qa{margin:10px 0 0;font-size:13px;color:var(--dim);opacity:0;transition:opacity 1.2s}
+#qa.on{opacity:1}
+#qp{margin:4px 0 0;font-size:13px;color:var(--dim);font-style:italic;opacity:0;transition:opacity 1.2s}
+#qp.on{opacity:1}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.acts.on{opacity:1;pointer-events:auto}
+.acts[hidden]{display:none}
+.ghost{background:transparent;color:var(--cream);border:1px solid rgba(243,234,210,.45);font-weight:400}
+.ghost:hover{background:rgba(243,234,210,.1)}
+</style>
+<p id="live" class="sr" aria-live="polite"></p>
+<section id="q">
+  <p id="qt" aria-hidden="true"></p>
+  <p id="qa"></p>
+  <p id="qp"></p>
+  <div class="acts" id="a1"><button id="again" class="btn ghost" type="button">Set down something else</button></div>
+  <div class="acts" id="a2" hidden><button id="enter" class="btn" type="button">Enter</button><button id="back1" class="btn ghost" type="button">Go back</button></div>
+</section>
+
+<style>
+#sp{position:fixed;left:24px;bottom:24px;width:min(400px,calc(100vw - 48px));padding:20px 22px;background:rgba(6,24,15,.78);border:1px solid rgba(243,234,210,.2);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#sp.on{opacity:1;pointer-events:auto}
+#spd:focus{outline:none}
+#sp h2{margin:0 0 10px;font-size:clamp(20px,3vw,26px);line-height:1.1}
+#sp p{margin:0 0 10px;font-size:15px}
+#sp .note{font-size:13px;color:var(--dim)}
+#sq{font-size:clamp(17px,2.4vw,21px);line-height:1.45;font-weight:700;margin:0 0 6px!important;min-height:2.9em}
+#sq .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--cream);margin-left:2px;animation:blink 1s steps(1) infinite}
+#sp hr{border:0;border-top:1px solid rgba(243,234,210,.2);margin:14px 0}
+@media(max-width:719px){#sp{left:12px;bottom:12px;width:calc(100vw - 24px);padding:16px}#sp p{font-size:14px}}
+</style>
+<section id="sp" aria-labelledby="spd">
+  <h2 id="spd" tabindex="-1"></h2>
+  <p id="sq" aria-hidden="true"></p>
+  <p class="sr">Three things cannot be hidden: the sun, the moon, and the truth.</p>
+  <p class="note">A popular saying adapted from the Buddha's words in the Aṅguttara Nikāya (3.131).</p>
+  <hr>
+  <p id="spa"></p>
+  <p id="spb"></p>
+  <p class="sr">The picture shows the Sun at the centre, Earth on its orbit marked you are here, and the Milky Way as a band of stars behind them.</p>
+  <p class="note">Earth's position comes from a standard solar-position formula. Sizes and distances are not to scale.</p>
+  <button id="back2" class="btn ghost" type="button">Return to the waterfall</button>
+</section>
+<button id="snd" class="btn ghost" type="button" aria-pressed="true" title="Background flute music"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:6px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="sndl">Sound on</span></button>
+<script>
+{
+const PM={"seated": ["................................................2332................................................", "...............................................333333...............................................", ".............................................1333333332.............................................", "............................................3333333333333...........................................", "............................................33333333333331..........................................", "..........................................1233333333333333..........................................", "........................................233333323333133323332.......................................", ".......................................33233323333333323333132......................................", "......................................3333333333333333333333331.....................................", ".....................................23233333333333323333333333.....................................", ".....................................3333331ii12333332i113333331....................................", ".....................................32133iiiiiiiiiiiiiiii333332....................................", ".....................................23333iiiiiiii2iiiiiiii33332....................................", ".....................................332323333331231233333233332....................................", "....................................133332i3333332i3333332i33323....................................", "....................................1333322333333323333333i33333....................................", ".....................................33333ii222ii33122332ii33333....................................", ".....................................23323iiiiii131iiiiiii23333.....................................", "......................................33332iiii232i23iiiii33331.....................................", "......................................33333iii113333221ii23333......................................", "......................................133333ii233333331i13333.......................................", ".......................................3323332ii3333iii3332i3.......................................", ".......................................322331233iii1233233323.......................................", ".......................................2332333223333312333332.......................................", "........................................1332332iiiiii233333333321...................................", "....................................233331iiii22iiii221iii32i1333331................................", "................................233332iiiiiiiiiiiiiiiiiiii33iii23223333.............................", "............................133332iiiiiiiiiiiiiiiiiiiiiii233iiii33ii322332..........................", "..........................2332iiiiiiiiiiiiiiiiiiiiiiiiiii333iiii132i33ii3333........................", "........................233iiiiiiiiiiiiiiiiiiiiiiiiiiiii2333iiiii33i23iii32332......................", ".......................331iiiiiiiiiiiiiiiiiiiiiiiiiiiii13233iiiii33i13iii23i232.....................", "......................33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32i33iiiii33ii3iiii3ii132....................", ".....................231iiiiiiiiiiiiiiiiiiiiiiiiiiiiii33i333iiiii33ii31iii32ii33....................", ".....................32iiiiiiiiiiiiiiiiiiiiiiiiiiiii133i3323iiiii33ii32iii32iii31...................", "....................13iiiiiiiiiiiiiiiiiiiiiiiiiiiii232i33i23iiiii33ii32iii32iii33...................", "....................33iiiiiiiii3iiiiiiiiiiiiiiiiii331i33ii33iiiii33ii31iii32iii33...................", "....................33iiiiiiiii31iiiiiiiiiiiiiii133ii33iii33iiiii33ii3iiii31iii33...................", "....................33iiiiiiiii33iiiiiiiiiiiii1332ii33iii233iiiii32i13iiii3iiii33...................", "....................33iiiiiiiiii32iiii23iii13332ii133iii1332iiiii31i23iii13iiii332..................", "....................33iiiiiiiiii2332211233332iiii232iiii3331iiii23ii23iii33iiii333..................", "....................33iiiiiiiiii2322333321iiiii133iiiii3323iiiii33ii33iii33iii23131.................", "....................23iiiiiiiiii32iiiiiiiiiiii332iiiii33i33iiiii33ii33iii32iii33i32.................", "....................23iiiiiiiii13iiiiiiiiiii332iiiii133i233iiiii32ii33ii23iiii32i33.................", "....................23iiiiiiiii33331iiiii2332iiiiii232i2331iiiii3iii32ii33iii33ii33.................", "....................33iiiiiiiii333333333331iiiiii133ii1333iiiii23iii32ii33ii132ii33.................", "....................33iiiiiiiii3233iiiiiiiiiiii1332ii23233iiiii33iii31ii32ii33iii13.................", "....................32iiiiiiii13ii33iiiiiiiii2332iii231i33iiiii31iii3iii3ii231iiii32................", "...................13iiiiiiiii33ii3333222233331iiii33iii32iiiii3iiii3iii3ii33iiiii33................", "...................33iiiiiiiii33ii32i233322iiiiii232iiii31iiiii1iiii3iii3i13iiiiii33................", "...................32iiiiiiiii31ii32iiiiiiiiiii3331iiiii31iiiiiiiiii3ii13i3233331i33................", "...................31iiiiiiii33ii1332iiiiii12333iiiiiii231iiiiiiiiii3ii13333321iii23................", "..................23iiiiiiiii32ii3313333333331iiiiiiiii23iiiiiiiiiii3i1331iiiiiiii23................", "..................33iiiiiiii23iii3iiiiiiiiiiiiiiiiiiiii33iiiiiiiiiii3233333322223223................", ".................13iiiiiiiii33ii232iiiiiiiiiiiiiiiiiiii33iiiiiiiiii13332112333332i23................", ".................33iiiiiiii23ii13232ii333333333333333333332iiiiii13331iiiiiiiiiiii23................", "................13iiiiiiiii33i132ii333333333322222211121233332ii332223331iiiiiiiii23................", "................33iiiiiiii23ii33iiiiii33i1222233333333333322333333331ii2331iiiiiii13................", "...............23iiiiiiii13333333iiiii131iiiiiiiiiiiiiiiiii33331iii2332ii2331iiiiii33...............", "...............32iiiiiiii332iiii333iiii231ii2332222333333333322332iii2331ii2332iiii23...............", "..............23iiiiiiii33iiiiiiii13ii333321332333321iiii222iiii1332iii23331i133332i33..............", "............2333iiiiiii33iiiiiiiiiiiii333333333333333221iiiiii12333332iiii33332ii2333333............", "........23333131iiiiii33iiiiiiiiiiiiiii2333333333321121ii1233333321133333333222iiiiiiii23332........", ".....13332iii23iiiiii23iiiiiiiiiiiiiiiiiiii13333333333333332iii1223322iiii133333333333332i233331....", "....333iiiiii32iiiii13222222222333333333333333333333333331iiiiiiiiiiiiiiiiiii32332iiiiii1iiii12331..", "..233iiiiiii13iiiiii33333323332333333332ii331ii33ii32iiiiiiiiiiiiiiiiii12333333333iiiiiiiiiiiiii232.", ".231iiiiiii232iiiii23iiiiiii23332i1332ii233iii33iii31iiiiiiiiiiiii23333332iiiiiiiiiiiiiiiiiiiiiii23.", ".32iiiiiii23iiiiiii33iii133331ii1332iii232iii33iii23iiiiiiii12333332iiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiiii31i31i32ii3233331iii2333iiii232iii231iii33iii12333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "i3iiiiiii23ii32i32ii3331iiii2332iiiii232iii232iii232333321iiii33iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii32", "13iiiiiii33133ii23ii32iii13332iiiiii332iii332iiii3332iiiiiiiiii332iiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23.", ".331iiiii3323iiii2313i133331iiiiii1331iii331iiii23i13iiiii31iiii13332iiiiiiiiiiiiiiiiiiiiiiiiiii132.", "..233iiii233332121231i321iiiiiii1332iii333iiiii231ii232iii132iiiiii23332iiiiiiiiiiiiiiiiiiiiiii133..", "....3331i2332333323iiiiiiiiiiii333iii333iiiiii331iiiii331iii331iiiiiii23331iiiiiiiiiiiiiiiiiii332...", "......2333333333313iiiiiiiii1333123332iiiiii233321iiiii13331i2331iiiiiiii333321iiiiiiiiiiii1333.....", "..........1333333232222233333333332iiiiii13331.12333333322333333332iiiiiiiii23333322222233333.......", "...........3332333333333333322..12333333332..........1222333333333333333333333333333333322..........", "............3333331...................................................112221........................", ".............3333..................................................................................."], "standing": ["..........................23331.........................", ".........................333333.........................", ".......................2333333332.......................", "......................2333333333333.....................", "......................33333333333331....................", "....................23333333333333331...................", "..................233333333333333323332.................", ".................33333333333333333333332................", "................233323333333333333333333................", "................3333333333333333333333333...............", "................32333iiiiiiiiiiiiii233333...............", "................33331iiiiiii1iiiiiii33333...............", "................3333133333123223333333333...............", "...............3333322333332i3333332333331..............", "...............333331333333323333333333332..............", "...............133332i2332233333332i33333...............", "................33333iiiii232iiiiiii33332...............", "................23333iiii233133iiii23333................", ".................33333ii123333331i13333.................", ".................333333i233333321i33333.................", ".................3333333213333i23333132.................", ".................2333333332ii1332333332.................", "..................2223333233332333333331................", ".................1333311iiiiiiiii2123332................", ".............133333211iiiiiiiiiiiii211333331............", "...........33332iiii332iiiiiiiiiii332iiii23333..........", ".........3331iiiiiiii233iiiiiiii1331iiiiiiii1332........", "........332ii222iiiiii1331iiiii233iiiiiiiiiiii232.......", ".......33113333333iiiiii333333332iiiiiiiiiiiiii232......", "......232i3333i3332iiiiiii12221iiiiiiiiiiiiiiiii33......", "......331333331323331iiiiiiiiiiiiiiiiiiiiiiiiiiii33.....", ".....3313333331313332iiiiiiiiiiiiiiiiiiiiii1iiiii33.....", ".....33i3233332323332iiiiiiiiiiiiiiiiiiii333iiiii132....", "....13213i33332323233iiiiiiiiiiiiiiiiii3331iiiiiii33....", "....33ii3222ii12233333iiiiiiiiiiiiii13331iiiiiiiii33....", "....33ii33iiiiiiii33i331iiiiiiiiii2333iiiiiiiiiiii23....", "....33ii33iiiiiii232ii23331iii233332iiiiiiiiiiiiii131...", "....32ii1331i23ii33iiiii133333331iiiiiiiiiiiiiiiiii32...", "...131iii33ii33333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii33...", "...33iiii33ii33ii12iiiiiiiiiiiiiiiiiiiiiiii21iiiiii33...", "...33iiii33ii33ii232iiiiiiiiiiiiiiiiiiiii2332iiiiii33...", "...33iiii33ii33iii232iiiiiiiiiiiiiiiiii2332iiiiiiii33...", "...33iii231ii33iiii232iiiiiiiiiiiiiii2331iiiiiiiiii23...", "...32iii33iii33iiiii233iiiiiiiiiii13331iiiiiiiiiiii231..", "..132iii33iii33iiiiiii332iiiiiii23331iiiiiiiiiiiiii132..", "..231ii231iii33iiiiiiii13333333332iiiiiiiiiiiiiiiiii32..", "..33iii33iiii33iiiiiiiiiii1221iiiiiiiiiiiiiiiiiiiiii33..", "..33ii232iiii23ii3iiiiiiiiiiiiiiiiiiiiiiiii131iiiiii33..", "..33ii33iiiii23ii331iiiiiiiiiiiiiiiiiiiiii332iiiiiii33..", "..33ii33iiiii33iii331iiiiiiiiiiiiiiiiii1333iiiiiiiii33..", "..33ii132iii232iiii331iiiiiiiiiiiiiiii333iiiiiiiiiii33..", "..33iii331i332iiiiii331iiiiiiiiiiii1333iiiiiiiiiiiii33..", "..33iiii33331iiiiiiii233iiiiiiiii2332iiiiiiiiiiii11i33..", "..32iiiii33iiiiiiiiiiii333211123332iiiiiiiiiiiiii33i23..", ".132iiii231iiiiiiiiiiiiii2333332iiiiiiiiiiiiiiiii33i233.", ".23iiiii33iiiiii32iiiiiiiiiiiiiiiiiiiiiiiiii33iii231i331", ".33iiiii33iiiiii233iiiiiiiiiiiiiiiiiiiiiii333iiii132i331", ".33iiii132iiiiiii133iiiiiiiiiiiiiiiiiiii2331iiiiii32i332", ".33iiii33iiiiiiiii133iiiiiiiiiiiiiiiii2331iiiiiiii32i332", ".33iiii33iiiiiiiiii133iiiiiiiiiiiiii2332iiiiiiiii132i332", "i32iiii33iiiiiiiiiiii331iiiiiiiiii2332iiiiiiiiiii231i233", "132iiii32iiiiiiiiiiiii2331iiiii13332iiiiiiiiiiiii33ii233", "23iiii231iiiiiiiiiiiiiii233333332iiiiiiiiiiiiiiii33ii132", "33iiii33iiiiiii231iiiiiiiiiiiiiiiiiiiiiiiiii232ii33ii132", "33iiii33iiiiiiii331iiiiiiiiiiiiiiiiiiiiiii2331ii232ii132", "33iiii33iiiiiiiii332iiiiiiiiiiiiiiiiiiii1332iiii33iii133", "33iiii33iiiiiiiiii332iiiiiiiiiiiiiiiii1332iiiiii33iii133", "33iiii33iiiiiiiiiii232iiiiiiiiiiiiiii333iiiiiiii33222232", "33iiii33iiiiiiiiiiii133iiiiiiiiiii1333iiiiiiiiii3333333i", "23iiii33iiiiiiiiiiiiii332iiiiiii2333iiiiiiiiiiii1333333.", "23iiii33iiiiiiiiiiiiiii13332223332iiiiiiiiiiii1ii233333.", "232iii33iiiiiii33iiiiiiii133332iiiiiiiiiiiii1331iiiii33.", "i32iii33iiiiiii133iiiiiiiiiiiiiiiiiiiiiiiii332iiiiiii33.", ".33iii33iiiiiiiii33iiiiiiiiiiiiiiiiiiiiii333iiiiiiiii33.", ".33iii33iiiiiiiii1331iiiiiiiiiiiiiiiiii2331iiiiiiiiii33.", ".33iii33iiiiiiiiiii331iiiiiiiiiiiiiii2331iiiiiiiiiiii33.", ".33iii23iiiiiiiiiiii332iiiiiiiiiiii2332iiiiiiiiiiiiii32.", ".33iii132iiiiiiiiiiii233iiiiiiiii2332iiiiiiiiiiiiiii132.", ".23iiii33iiiii11iiiiiii333iiiii3332iiiiiiiiiii12iiii231.", ".231iii33iiiii331iiiiiii133333331iiiiiiiiiiii332iiii33..", "..32iii22iiiiii232iiiiiiiiiiiiiiiiiiiiiiiii233iiiiii33..", "..33iiiiiiiiiiii232iiiiiiiiiiiiiiiiiiiiii2331iiiiiii33..", "..33iiiiiiiiiiiii233iiiiiiiiiiiiiiiiiii1332iiiiiiiii33..", "..33iiiiiiiiiiiiii133iiiiiiiiiiiiiiiii332iiiiiiiiiii33..", "..33iiiiiiiiiiiiiii133iiiiiiiiiiiiii333iiiiiiiiiiiii32..", "..231iiiiiiiiiiiiiiii332iiiiiiiiii2331iiiiiiiiiiiii131..", "...32iiiiiiiiiiiiiiiii2331iiiiii3331iiiiiiiiiiiiiii23...", "...33iiiiiiiiiiiiiiiiiii3333233331iiiiiiiiiiiiiiiii33...", "...33iiiiiiiiiiiiiiiiiiiii23321iiiiiiiiiiiiiiiiiiii33...", "...33iiiiiiiiii1iiiii1iiiiii1iiiii1iiiiii1iiiiiiiii33...", "...231iiiiiiii13iiiii33iiii13iiiii33iiii13iiiiiiiii33...", "....32iiiiiiii13iiiii33iiii13iiiii33iiii13iiiiiiiii32...", "....33iiiiiiiii31iiii33iiiii31iiii33iiiii31iiiiiiii32...", "....33iiiiiiiii32iiii33iiiii32iiii33iiiii32iiiiiii23....", "....33iiiiiiiii32iiii23iiiii32iiii23iiiii32iiiiiii23....", "....33iiiiiiiii33iiii23iiiii33iiii23iiiii33iiiiiii33....", "....23iiiiiiiii33iiii13iiiii33iiii13iiiii33iiiiiii33....", "....132iiiiiiii33iiii13iiiii33iiii13iiiii33iiiiiii33....", ".....33iiiiiiii33iiii13iiiii33iiii13iiiii33iiiiiii33....", ".....33iiiiiiii33iiii13iiiii33iiii13iiiii33iiiiiii32....", ".....33iiiiiiii33iiii13iiiii33iiii13iiiii33iiiiiii32....", ".....33iiiiiiii33iiii23iiiii33iiii23iiiii33iiiiii131....", ".....33iiiiiiii33iiii23iiiii33iiii23iiiii33iiiiii23.....", ".....23iiiiiiii32iiii23iiiii32iiii23iiiii32iiiiii23.....", ".....231iiiiiii32iiii33iiiii32iiii33iiiii32iiiiii33.....", ".....132iiiiiii31iiii33iiiii31iiii33iiiii31iiiiii33.....", "......33331iiii31iiii22iiiii31iiii22iiiii31iii23333.....", "........13333321iiiiiiiiiiiiiiiiiiiiiiiii2333332........", "...........2323333333333333333333333333333333...........", "...........23iiiiiiii12222222222221iiiiiiii33...........", "............31iiiiiiiiiiiiiiiiiiiiiiiiiiiii33...........", "............32iiiiiiiiiiiiiiiiiiiiiiiiiiiii33...........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiii33...........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiii33...........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiii33...........", "............33iiiiiiiiiiiiiiiiiiiiiiiiiiiii32...........", "............3333333322211iiiii1i1122233333331...........", ".............3312233333333333333333333322233............", "............231iiiiiiiiii232i33iiiiiiiiiii33............", "............33iiiiiiiiiiii33i33iiiiiiiiiiii33...........", "...........231iiiiiiiiiiii33232iiiiiiiiiiii33...........", "...........23iiiiiiiiiiiii33231iiiiiiiiiiii23...........", "...........132iiiiiiiiiiii33i33iiiiiiiiiiii33...........", "............2333333333333331.2333333333333331..........."], "royal": [".........................................13331..................................................", "........................................1333331.................................................", "......................................13333333332...............................................", "......................................333333333333..............................................", "......................................333333333333..............................................", "...................................333333333333333332...........................................", ".................................133333333333333333232..........................................", ".................................3333333333333333333331.........................................", "................................23333333333333333333333.........................................", "................................333331iiii111iiiii33333.........................................", "................................23331iiiiii1iiiiii13333.........................................", "................................3333233333i332333333333.........................................", "................................33331333333i333333133333........................................", "................................333323333333333333233333........................................", "................................33332ii1ii132i121ii3333.........................................", "................................13333iiii322i3iiii33332.........................................", ".................................33332iii23333iiii3333..........................................", ".................................233331i33333331i3333...........................................", ".................................1333332i233321233313...........................................", "..................................333333331i133333333...........................................", "..................................23333332333233333332..........................................", "................................1333211iiiiiiiii1i23332.........................................", ".............................233331ii21iiiiiiiiiiiiii233331.....................................", "..........................13331iiiiii232iiiiiiiiiiiiiiiii2331...................................", ".........................233iiiii31iii232iiiiiiiiiiiiiiiiii232..................................", "........................331iiiii23iiiii133iiiiiiiiiiiiiiiiii132.................................", ".......................231iiiiii32iiiiii133iiiiiiiiiiiiiiiiii231................................", ".......................33iiiiii33iiiiiiiii33iiiiiiiiiiiiiiiiii33................................", "......................131iiiiii21iiiiiiiiii33iiiiiiiiiiiiiiiii131...............................", "......................33iiiiiiiiiiiiiiiiiiii331iiiiiiiiiiiiiiii33...............................", ".....................231iiiiiiiiiiiiiiiiiiiii331iiiiiiii132iiii231..............................", ".....................33iiiiiii32iiiiiiiiiiiiii232iiiiiii233iiiii33..............................", "....................33iiiiiii333iiiiiiiiiiiiiii232iiiiii3332iiii33..............................", "...................231iiiiii3333iiiiiiiiiiiiiiii133iiiii33331iiii33.............................", "..................232iiiii133i33iiiiiiiiiiiiiiiii133iiii33i33iiii33.............................", ".................232iiiii233ii33iiiiiiiiiiiiiiiiii133iii33i231iii131............................", "................232iiiii332iii23iiiiiiiiiiiiiiiiiii133ii33ii33iiii33............................", "..............2331iiii233iiiii131iiiiiiiiiiiiiiiiiii133i32ii23iiii23............................", "............1332iiii33332iiiiii32iiiiiiiiiiiiiiiiiiii13232iii33iiii32...........................", "...........332iiiiii32i1331iiii32iiiiiiiiiiiiiiiiiiiii2331iii23iiii33...........................", "..........231iiii232ii23i232iii33iiiiiiiiiiiiiiiiiiiiii231iiii33iii23...........................", "..........32ii23331iii33ii232ii33iiiiiiiiiiiiiiiiiiiiii132iiii33iiii32..........................", ".........23iii331iiiii23iii232i33iiiiiiiiiiiiiiiiiiiiii13iiiii132iii33..........................", ".........3332333iiiiii23iiii23333iiiiiiiiiiiiiiiiiiiiii13iiiiii33iii23..........................", ".........3333332iiiiii131iiii2333iiiiiiiiiiiiiiiiiiiiiii31iiiii23iiii31.........................", ".........3333332iiiiiii32iiiii2331iiiiiiiiiiiiiiiiiiiiii32iiiiii33iii33.........................", "..........333331iiiiiii33iiiiii332iiiiiiiiiiiiiiiiiiiiii32iiiiii33iii33.........................", "..........233131iiiiiii33iiiiiii33iiiiiiiiiiiiiiiiiiiiii33iiiiii231ii131........................", "..............31iiiiiii33iiiiiii33iiiiiiiiiiiiiiiiiiiiii33iiiiiii33iii33........................", "..............31iiiiiii33iiiiiiii32iiiiiiiiiiiiiiiiiiiii23iiiiiii33iii33........................", "..............32iiiiiii33iiiiiiii33iiiiiiiiiiiiiiiiiiiiii33iiiiii231ii23........................", "..............32iiiiiii33iiiiiiii132iiiiiiiiiiiiiiiiiiiii33iiiiiii32iii32.......................", "..............32iiiiiii33iiiiiiiii2332iiiiiiiiiiiiiiiiiiii33iiiiii33iii33.......................", "..............33iiiiiii33iiiiiiiiiii1333iiiiiiiiiiiiiiiiii2333221i23iii33.......................", "..............33iiiiiii33iiiiiiiiiiii233332i22iiiiiiiiiiiiii12333333333232......................", "..............33iiiiiii33iiiiiiiiiiiiiii2333333332i2331iiiiiiiiiiii33223333332..................", "..............33iiiiiii23iiiiiiiiiiiiiiiiiii13333333333331iiiiiiiii231ii1322333331..............", "..............131iiiiii132iiiiiiiii21iiiiiiiiiiii233333333332221iiii33iii331iii13332............", "..............232iiiiiii332iiiiiiii133iiiiiiiiiiiiiiiii22333333333333322ii2332iiii1332..........", "............13321iiiiiii123332iiiiiii232iiiiiiiiiiiiiiiiiiiiii122233333333322332iiii131.........", "............33iiiiiiiiiiiiii23333333333332222221111111iiiiiiiiiii133iiiiiiiiii33iii233..........", "....1333333333333333333333333333333333333333333333333333333333333333333333333333333333333332....", "...233222222222222222222222222222222222222222222222222222222222222222222222222222222222222333...", "..232iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii232..", ".133iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii232.", "133222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222332"], "reclining": ["................................................233333333333321...........................................................................................................", ".......................112223332............2333321iiiiiiii1223333333221......................122222221...................................................................", "....................23333333333333322112213331iii22iiiiiiiiiiiiiiiii22333333333333323333333333332222233333333322..........................................................", "...................233333333333333333333332iiiiii23333321iiiiiiiiiiiiiiiiiiiiii122222211iiiiiiiiiiiiiiiiiiiii22333333333221...............................................", "................333333332ii3333iii2333332iiiiiiiiiiiii123333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii12333333333221.....................................", "...............333333333iii3313iii12i323iiiiiiiiiiii2321iiii1233333322iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333222111...12333333333.......", ".............333333333333i13333213333232iiiiiiiiiiiii22333333221iii1233333333221iiiiiiiiiiiiiiii1iiii33333333333332221iiiiiiiiiiiiiiiiiiiiiii1222333333333221iii33333.....", "............1333333333333i23233333333323iiiiiiiiiiiiiiiiiiii123333333221iii122333333333333333333333iiiiiiiiiiiiii1222333333333332221iiiiiiiiiiiiiiiiiiiiiiiiiiii333232....", "..........231233333333331ii3333i12131333iiiiiiiiiiiiiiiiiiiiiiiiiiii12233333333222111iiiiiiiiiiiii32iiiiiiiiiiiiiiiiiiiiiiiiiii122233333333333322211iiiiiiiiiiii1i1233....", "........1331...133333333iii3333iiii233331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122333333333333333333iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii122233333333iiiiii233323....", ".....13333.........3333333233323333333331iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii23....", "....332i333.........333333333333333333323iiiiiiiiiiiiiiiiii231iiiiiii131iiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii132iiiiiiiiiiiiii233333323....", "....33ii1332..........133333333332......331iiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiii1332iiiiiii33333222223331111iii2331iiiiii1331iiiiii1332iiiiiiiiiiiiiiiiiii33....", "....33iii132.............................331iiiiiiiiiiiiiiiiii2331iiiiii1331iiiiii1332iiiiiii332iiiiii12332222222333333333333333333333333333333333333332222iiiiiiiii32....", "....33iiii32..............................233iiiiiiiiiiiiiiiiiii232iiiiiii133iiiiiii133iiiiiiii331iiiiiii332iiiiiii232iiiiiii232iiiiiii133iiiiii11332222221iiiiiiii33.....", "....33iiii132.........................232...3332iiiiiiiiiiiiiiiiii331iiiiiii231iiiiiii232iiiiiii132iiiiiii133iiiiiiii33iiiiiiii331iiiiiii232iiiiiii232iiiiiiiiiiii131.....", "....33iiiii1331....................13333......133331iiiiiiiiiiiiiii232iiiiiii132iiiiiiii33iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii232iiiiiii132iiiiiiii33iiiiiiiiii132......", "....23iiiiiii233333333333333333333332ii3..........23333321iiiiiiiiii132iiiiiiii32iiiiiiii33iiiiiiii33iiiiiiii231iiiiiii131iiiiiii1321111122233222222223333333212332.......", "....13iiiiiiiiiii1222222222211iiiiiiii33...............22333333333333333322222223222111111322222222233333333333333333333333333333333333333333333222222232..233332.........", ".....33333333333333333333333333333333331............................111222222333333333333333333333222222221111............................................................", "23333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332", "33iiiiiiii2111111111111121111111111iii21iiiiiiiiiiii2111111111111122111111111111221111111111112211111111111122111111111111121111111111111311111111111113111111111111111123", "33iiiiiiii132iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiii231iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiiiiii23", "33iiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii232iiiiiiiiiii132iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiii133iiiiiiiiiiii33iiiiiiiiiiii331iiiiiiiiiii331iiiiiiiiiiii23", "33iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii32iiiiiiiiiiii22iiiiiiiiiiii22iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii23iiiiiiiiiiii13iiiiiiiiiiii13iiiiiiiiiiii131iiiiiiiiiii23"]};
+const POSES=[
+ {k:'seated',n:'Bhūmisparśa mudrā · the Buddha touching the earth'},
+ {k:'standing',n:'Abhaya mudrā · the standing Buddha, hand raised in fearlessness'},
+ {k:'reclining',n:'Parinirvāṇa · the reclining Buddha'},
+ {k:'royal',n:'Mahārājalīlā · the Buddha at royal ease, one knee raised'}
+];
+const KEYS="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`~!@#$%^&*()-_=+[]{}\\|;:'\",.<>/?";
+const SET={'3':"#@&%$8BWM",'2':"*+=x?/\\|",'1':".:;'`,-~",'i':KEYS};
+const ALPHA={'3':1,'2':.85,'1':.6,'i':.13};
+const QUOTES=[
+ {t:"The phenomena of life may be likened unto a dream, a phantasm, a bubble, a shadow, the glistening dew, or lightning flash, and thus they ought to be contemplated.",a:"The Diamond Sutra, ch. XXXII · tr. William Gemmell, 1912"},
+ {t:"There ought to be cultivated a condition of complete independence of mind.",a:"The Diamond Sutra, ch. XIV · tr. William Gemmell, 1912"},
+ {t:"A past thought is not perceived, a future thought is not perceived, and the present thought is not perceived.",a:"The Vajracchedikā (Diamond Sutra) · tr. F. Max Müller, 1894"}
+];
+const $=id=>document.getElementById(id);
+const SKYQ='Three things cannot be hidden: the sun, the moon, and the truth.';
+const fo=el=>{syncInert();el.focus({preventScroll:true});};
+const say=m=>{const l=$('live');l.textContent='';setTimeout(()=>l.textContent=m,60);};
+const cv=$('c'),ctx=cv.getContext('2d');
+const form=$('ask'),ta=$('t'),hint=$('hint');
+const q=$('q'),qt=$('qt'),qa=$('qa'),qp=$('qp'),a1=$('a1'),a2=$('a2');
+const sp=$('sp');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rk=s=>s[(Math.random()*s.length)|0];
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const STEP=2,TAU=Math.PI*2,D2R=Math.PI/180;
+let W,H,cx,fs,cw,lh,drops=[],B=null,wl,wr,qTop=0;
+let state='ask',p=0,t0=0,parts=[],bAlpha=0,bStart=0,typed=false,typeTimer=0,qi=-1,pi=-1;
+let wA=1,sA=0,speed=1,sky=null,deck=[],dStop=null,skipType=null;
+
+/* ---------- no-trouble detection ---------- */
+function untroubled(raw){
+  const s=raw.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!s||s.length>80||/\bbut\b|\bexcept\b/.test(s))return false;
+  const T="(?:problems?|troubles?|worries|worry|issues?|concerns?|complaints?|stress|burdens?)";
+  return [
+    new RegExp(`^(?:i )?(?:have |got |ve got |'ve got )?(?:absolutely |really )?(?:no|zero|none|not any|not a single)(?: real| big)? ${T}`),
+    new RegExp(`^i (?:don't|dont|do not) (?:really )?(?:have|got) (?:any )?(?:real )?${T}`),
+    new RegExp(`^(?:there (?:are|is) )?(?:no|none|nothing)(?: ${T})?(?: (?:at all|really|today|right now|here|to report|on my mind|wrong|bothering me))?$`),
+    /^(?:nope|nah|nada|zero|nothing|none|no|n a|na)$/,
+    /^(?:i'm|im|i am|all|everything is|everything's|life is|life's|feeling|i feel)(?: totally| really| actually| pretty| very| so)? (?:fine|good|great|okay|ok|well|happy|content|at peace|peaceful|alright|all right|calm|blessed|chill)\b/,
+    /^(?:all good|no worries|all is well|not really|can't think of any(?:thing)?|cant think of any(?:thing)?|nothing's wrong|nothing is wrong|i'm carefree|carefree)\b/
+  ].some(r=>r.test(s));
+}
+
+/* ---------- waterfall ---------- */
+function mkDrop(x,y){
+  const len=10+(Math.random()*26|0);
+  return {x,y,len,v:reduce?(50+Math.random()*50):(260+Math.random()*560),a:.3+Math.random()*.7,g:Array.from({length:len},()=>rk(KEYS))};
+}
+const qH=()=>Math.min(210,Math.max(150,H*.24));
+
+function setObstacles(segs){
+  // segs: [{y0,y1,l,r}] screen coords; build smoothed half-widths around cx
+  const N=Math.ceil(H/STEP)+1,m=fs*1.3,oL=new Float32Array(N),oR=new Float32Array(N);
+  for(const g of segs){
+    for(let y=g.y0;y<g.y1;y+=STEP){const i=y/STEP|0;if(i<0||i>=N)continue;
+      oL[i]=Math.max(oL[i],cx-g.l+m);oR[i]=Math.max(oR[i],g.r-cx+m);}
+  }
+  const up=Math.max(20,(H*.22)/STEP|0),dn=Math.max(10,(H*.1)/STEP|0);
+  wl=new Float32Array(N);wr=new Float32Array(N);
+  for(let i=0;i<N;i++){let a=0,b=0;
+    for(let j=Math.max(0,i-dn);j<=Math.min(N-1,i+up);j++){
+      const f=j>=i?1-((j-i)/up)**2:1-((i-j)/dn)**2;
+      if(oL[j]*f>a)a=oL[j]*f;if(oR[j]*f>b)b=oR[j]*f;}
+    wl[i]=a;wr[i]=b;}
+}
+
+function buildBuddha(k){
+  const MASK=PM[k],R=MASK.length,C=MASK[0].length,qh=qH();
+  const top=H*.035,Ah=H*.93-qh-top;
+  const bfs=Math.min(Ah/R,W*.92/(C*.6));
+  const bcw=bfs*.6,bw=C*bcw,bh=R*bfs,bx=(W-bw)/2,by=top+(Ah-bh)*.75;
+  const cells=[],hx=C/2,hy=R*.45,md=Math.hypot(hx,hy*1.4);
+  const segs=[];
+  MASK.forEach((row,r)=>{
+    for(let c=0;c<C;c++){const ch=row[c];if(ch==='.')continue;
+      cells.push({x:bx+c*bcw,y:by+r*bfs,k:ch,g:rk(SET[ch]),d:Math.hypot(c-hx,(r-hy)*1.4)/md*2+Math.random()*.5});}
+    const L=row.search(/[^.]/);if(L<0)return;let Rr=C-1;while(row[Rr]==='.')Rr--;
+    segs.push({y0:by+r*bfs,y1:by+(r+1)*bfs,l:bx+L*bcw,r:bx+(Rr+1)*bcw});
+  });
+  qTop=by+bh+H*.012;q.style.top=qTop+'px';
+  const qw=Math.min(660,W-32)/2;
+  segs.push({y0:qTop-8,y1:qTop+qh,l:cx-qw,r:cx+qw});
+  setObstacles(segs);
+  B={k,bfs,cells};
+}
+function textOnly(){
+  B=null;const qh=150;qTop=H*.42-qh/2;q.style.top=qTop+'px';
+  const qw=Math.min(560,W-32)/2;
+  setObstacles([{y0:qTop-10,y1:qTop+qh,l:cx-qw,r:cx+qw}]);
+}
+
+function layout(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cx=W/2;
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.textBaseline='top';
+  fs=Math.max(12,Math.min(18,W/80));cw=fs*.64;lh=fs*1.08;
+  drops=[];
+  const n=Math.ceil(W/cw)+1;
+  for(let c=0;c<n;c++)for(let k=0;k<4;k++)drops.push(mkDrop(c*cw+cw*.2,Math.random()*H*1.6-H*.4));
+  if(B){const keep=B.cells.length&&bAlpha>0;buildBuddha(B.k);if(keep)B.cells.forEach(c=>c.d=-1);}
+  else if(state==='invite'||state==='dive')textOnly();
+  else setObstacles([]);
+  buildSpace();
+}
+
+function bend(x,y){
+  let i=y/STEP|0;if(i<0)i=0;if(i>=wl.length)i=wl.length-1;
+  if(x<cx){const w=wl[i];if(w<1)return x;const S=w*.55+fs*4,o=cx-w-S;if(x<=o)return x;return x+(o+(x-o)*(S/(cx-o))-x)*p;}
+  const w=wr[i];if(w<1)return x;const S=w*.55+fs*4,o=cx+w+S;if(x>=o)return x;return x+(o-(o-x)*(S/(o-cx))-x)*p;
+}
+
+/* ---------- sky / orbit ---------- */
+function solar(date){
+  const jd=date.getTime()/864e5+2440587.5,n=jd-2451545;
+  const g=(357.528+.9856003*n)*D2R,L=280.460+.9856474*n;
+  const lam=L+1.915*Math.sin(g)+.020*Math.sin(2*g);
+  const r=1.00014-.01671*Math.cos(g)-.00014*Math.cos(2*g);
+  return {earth:((lam+180)%360+360)%360,r};
+}
+const GC=266.8,PERI=102.94,ECC=.0167;
+const rAt=L=>(1-ECC*ECC)/(1+ECC*Math.cos((L-PERI)*D2R));
+
+function computeSky(){
+  const now=new Date(),s=solar(now),y=now.getFullYear();
+  const doy=Math.floor((new Date(y,now.getMonth(),now.getDate())-new Date(y,0,1))/864e5)+1;
+  const start=solar(new Date(y,0,1,12)).earth;
+  const months=[...Array(12)].map((_,m)=>({L:solar(new Date(y,m,1,12)).earth,t:new Date(y,m,1).toLocaleString('en-US',{month:'short'})}));
+  const diff=Math.abs((((s.earth-GC)%360)+540)%360-180); // angle between night-side direction and galactic centre
+  let night;
+  if(diff<55)night="Tonight your side of Earth faces toward the centre of the Milky Way. After dark, the bright core of the galaxy rises through Sagittarius and Scorpius.";
+  else if(diff>125)night="Tonight your side of Earth faces away from the centre of the Milky Way, out toward the galaxy's quieter outer edge, through Orion, Taurus and Gemini.";
+  else night="Tonight the centre of the Milky Way sits off to one side, near the Sun in the sky, so it shows briefly low in the twilight.";
+  const v=29.78*Math.sqrt(2/s.r-1);
+  sky={L:s.earth,r:s.r,start,months,doy,rot:-80-s.earth};
+  $('spd').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('spa').textContent=`Earth is ${(s.r*149.598).toFixed(1)} million km from the Sun today, travelling along its orbit at ${v.toFixed(1)} km/s. This is day ${doy} of its trip around the Sun this year.`;
+  $('spb').textContent=night;
+}
+
+let SP=null;
+function buildSpace(){
+  const narrow=W<720;
+  const R=narrow?W*.40:Math.min(W*.33,H*.62),cy=narrow?H*.32:H*.44,TILT=.42;
+  const stars=[],n=Math.min(1400,W*H/900|0);
+  for(let i=0;i<n;i++)stars.push({x:Math.random()*2-1,y:Math.random()*2-1,g:rk(".......'`:+*"),a:.15+Math.random()**3*.85,f:.5+Math.random()*2,ph:Math.random()*TAU,s:9+Math.random()*5});
+  SP={R,cy,TILT,stars,band:[],narrow};
+}
+function proj(L,r){
+  const a=(L+sky.rot)*D2R;
+  return [cx+SP.R*r*Math.cos(a),SP.cy-SP.R*r*Math.sin(a)*SP.TILT];
+}
+function buildBand(){
+  const a=(GC+sky.rot)*D2R,ux=Math.cos(a),uy=-Math.sin(a)*SP.TILT,len=Math.hypot(ux,uy);
+  const dx=ux/len,dy=uy/len,nx=-dy,ny=dx,diag=Math.hypot(W,H);
+  const band=[];
+  for(let i=0;i<4200;i++){
+    const s=Math.random()*2-1,along=s*diag*.75;
+    const sig=diag*(.05+.07*Math.max(0,s));
+    const g=(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+    const off=g*sig*2.2;
+    const br=(.25+.75*(.5+.5*s))*Math.exp(-(g*g)*2.2);
+    band.push({x:cx+dx*along+nx*off,y:SP.cy+dy*along+ny*off,g:rk("..::'`*+.,"),a:.06+br*.6,s:8+Math.random()*4});
+  }
+  // galactic bulge near the screen edge in the direction of the centre
+  let t=0;while(t<diag){const x=cx+dx*t,y=SP.cy+dy*t;if(x<20||x>W-20||y<20||y>H-20)break;t+=4;}
+  const ex=cx+dx*t*.92,ey=SP.cy+dy*t*.92;
+  for(let i=0;i<700;i++){const r=(Math.random()**1.8)*diag*.12,th=Math.random()*TAU;
+    band.push({x:ex+Math.cos(th)*r*1.6*Math.abs(dx)+Math.cos(th)*r*.4,y:ey+Math.sin(th)*r*.7,g:rk(".:*+'"),a:.12+.5*(1-r/(diag*.12)),s:8+Math.random()*5});}
+  SP.band=band;SP.gc={x:cx+dx*t*.8,y:SP.cy+dy*t*.8,dx,dy};
+}
+
+function drawSpace(now){
+  const A=sA,z=.35+.65*ease(sA);
+  ctx.textBaseline='middle';
+  const zx=x=>cx+(x-cx)*z,zy=y=>SP.cy+(y-SP.cy)*z;
+  for(const s of SP.stars){
+    ctx.globalAlpha=A*s.a*(.65+.35*Math.sin(now*s.f+s.ph));ctx.font=s.s+'px "Space Mono", monospace';
+    ctx.fillText(s.g,zx(cx+s.x*W*.55),zy(SP.cy+s.y*H*.75));
+  }
+  ctx.font='10px "Space Mono", monospace';
+  for(const b of SP.band){ctx.globalAlpha=A*b.a;ctx.fillText(b.g,zx(b.x),zy(b.y));}
+  // galactic-centre pointer
+  const g=SP.gc;
+  ctx.font='12px "Space Mono", monospace';ctx.globalAlpha=A*.55;
+  for(let t=SP.R*1.2;t<Math.hypot(g.x-cx,g.y-SP.cy)-30;t+=14)ctx.fillText('-',zx(cx+g.dx*t)-3,zy(SP.cy+g.dy*t));
+  ctx.globalAlpha=A*.9;ctx.font='13px "Space Mono", monospace';
+  const tw=ctx.measureText('toward the centre of the Milky Way').width/2+12;
+  const lx=Math.min(W-tw,Math.max(tw,zx(g.x))),ly=Math.min(H-40,Math.max(24,zy(g.y)+22));
+  ctx.textAlign='center';
+  ctx.fillText('toward the centre of the Milky Way',lx,ly-9);
+  ctx.globalAlpha=A*.6;ctx.fillText('about 26,000 light-years away',lx,ly+9);
+  ctx.textAlign='left';
+  // orbit
+  ctx.font='12px "Space Mono", monospace';
+  const lenStep=Math.max(1.2,360/(SP.R*TAU/11));
+  for(let L=0;L<360;L+=lenStep){
+    const [x,y]=proj(L,rAt(L));
+    const done=((L-sky.start+360)%360)<=((sky.L-sky.start+360)%360);
+    ctx.globalAlpha=A*(done?.75:.3);ctx.fillText(done?':':'.',zx(x)-3,zy(y));
+  }
+  // month marks
+  ctx.font='11px "Space Mono", monospace';ctx.textAlign='center';
+  for(const m of sky.months){const [x,y]=proj(m.L,rAt(m.L)*1.13);ctx.globalAlpha=A*.4;ctx.fillText(m.t,zx(x),zy(y));}
+  // sun
+  const sun=[cx,SP.cy];
+  const gR=Math.min(70,SP.R*.3)*z;const gr=ctx.createRadialGradient(zx(sun[0]),zy(sun[1]),0,zx(sun[0]),zy(sun[1]),gR);
+  gr.addColorStop(0,'rgba(243,234,210,.55)');gr.addColorStop(1,'rgba(243,234,210,0)');
+  ctx.globalAlpha=A;ctx.fillStyle=gr;ctx.beginPath();ctx.arc(zx(sun[0]),zy(sun[1]),gR,0,TAU);ctx.fill();
+  ctx.fillStyle='#f3ead2';
+  ctx.font='bold 26px "Space Mono", monospace';ctx.fillText('@',zx(sun[0]),zy(sun[1]));
+  ctx.font='13px "Space Mono", monospace';
+  for(let i=0;i<10;i++){const a=i/10*TAU+now*.15;ctx.globalAlpha=A*.7;ctx.fillText('*',zx(sun[0]+Math.cos(a)*24),zy(sun[1]+Math.sin(a)*24));}
+  ctx.globalAlpha=A*.8;ctx.fillText('Sun',zx(sun[0]),zy(sun[1])+44);
+  // earth
+  const [ex,ey]=proj(sky.L,sky.r),X=zx(ex),Y=zy(ey);
+  const pulse=.5+.5*Math.sin(now*2.2);
+  const eg=ctx.createRadialGradient(X,Y,0,X,Y,26);eg.addColorStop(0,`rgba(243,234,210,${.35+.25*pulse})`);eg.addColorStop(1,'rgba(243,234,210,0)');
+  ctx.globalAlpha=A;ctx.fillStyle=eg;ctx.beginPath();ctx.arc(X,Y,26,0,TAU);ctx.fill();
+  ctx.fillStyle='#f3ead2';ctx.beginPath();ctx.arc(X,Y,6,0,TAU);ctx.fill();
+  // night side shading: half away from sun
+  const as=Math.atan2(Y-zy(sun[1]),X-zx(sun[0]));
+  ctx.fillStyle='#0b2a1c';ctx.globalAlpha=A*.85;ctx.beginPath();ctx.arc(X,Y,6,as-Math.PI/2,as+Math.PI/2);ctx.fill();
+  ctx.fillStyle='#f3ead2';
+  // direction of travel
+  const [nx2,ny2]=proj(sky.L+9,rAt(sky.L+9));
+  const ang=Math.atan2(zy(ny2)-Y,zx(nx2)-X);
+  ctx.globalAlpha=A*.8;ctx.font='14px "Space Mono", monospace';
+  ctx.save();ctx.translate(X+Math.cos(ang)*22,Y+Math.sin(ang)*22);ctx.rotate(ang);ctx.fillText('>',0,0);ctx.restore();
+  ctx.textAlign=X>W*.6?'right':'left';const off=X>W*.6?-16:16;
+  ctx.globalAlpha=A;ctx.font='bold 14px "Space Mono", monospace';ctx.fillText('Earth',X+off,Y+22);
+  ctx.globalAlpha=A*.75;ctx.font='12px "Space Mono", monospace';ctx.fillText('you are here',X+off,Y+40);
+  ctx.textAlign='left';ctx.textBaseline='top';
+}
+
+/* ---------- flow ---------- */
+function typeOut(text,done,el=qt){
+  clearTimeout(typeTimer);
+  el.textContent='';const span=document.createElement('span'),cur=document.createElement('span');cur.className='cur';el.append(span,cur);
+  let i=0;
+  if(reduce){span.textContent=text;done&&setTimeout(done,200);return;}
+  skipType=()=>{clearTimeout(typeTimer);skipType=null;span.textContent=text;done&&done();};
+  const tick=()=>{span.textContent=text.slice(0,++i);
+    if(i<text.length){const c=text[i-1];typeTimer=setTimeout(tick,c===','?260:c==='.'?420:34+Math.random()*30);}
+    else{skipType=null;if(done)typeTimer=setTimeout(done,500);}};
+  tick();
+}
+function clearQ(){clearTimeout(typeTimer);skipType=null;q.classList.remove('on');[qa,qp,a1,a2].forEach(e=>e.classList.remove('on'));}
+
+function release(){
+  const text=ta.value.trim();
+  if(!text){hint.textContent='Write anything, even a single word.';ta.focus();return;}
+  dStop&&dStop();hint.textContent='';
+  const none=untroubled(text);
+  const r=ta.getBoundingClientRect(),f=17,ccw=f*.6,max=Math.max(8,(r.width-24)/ccw|0);
+  const lines=[];
+  text.split('\n').forEach(l=>{l=l.trim();if(!l)return;while(l.length>max){let k=l.lastIndexOf(' ',max);if(k<1)k=max;lines.push(l.slice(0,k));l=l.slice(k).trim();}lines.push(l);});
+  const shown=lines.slice(0,9),top=r.top+r.height/2-shown.length*f*1.6/2;
+  parts=[];
+  shown.forEach((l,li)=>{const x0=cx-l.length*ccw/2;[...l].forEach((ch,ci)=>{if(ch===' ')return;
+    parts.push({ch,x:x0+ci*ccw,y:top+li*f*1.6,vx:(Math.random()-.5)*50,vy:-Math.random()*70,d:.25+Math.random()*.6+li*.1});});});
+  form.classList.add('gone');ta.blur();
+  t0=performance.now()/1000;typed=false;bAlpha=0;
+  if(none){state='invite';textOnly();}
+  else{
+    if(!deck.length){deck=[...POSES.keys()].sort(()=>Math.random()-.5);if(deck[0]===pi)deck.push(deck.shift());}
+    pi=deck.shift();const n=pi;
+    buildBuddha(POSES[n].k);state='release';
+  }
+}
+function showQuote(){
+  let n;do n=Math.random()<.5?0:(Math.random()*QUOTES.length|0);while(n===qi&&QUOTES.length>1);qi=n;
+  const {t,a}=QUOTES[n];
+  qa.textContent=a;qp.textContent=POSES[pi].n;a2.hidden=true;a1.hidden=false;
+  q.classList.add('on');
+  say(`The waterfall parts around a Buddha drawn in keyboard characters: ${POSES[pi].n}. ${t} ${a}.`);
+  typeOut(t,()=>{qa.classList.add('on');qp.classList.add('on');a1.classList.add('on');fo($('again'));});
+}
+function showInvite(){
+  qa.textContent='';qp.textContent='';a1.hidden=true;a2.hidden=false;q.classList.add('on');
+  say('Then enter the waterfall.');
+  typeOut('Then enter the waterfall.',()=>{a2.classList.add('on');fo($('enter'));});
+}
+function reset(){clearQ();state='reset';t0=performance.now()/1000;}
+function dive(){
+  clearQ();computeSky();buildBand();state='dive';$('sq').textContent='';say('Entering the waterfall.');t0=performance.now()/1000;
+}
+function surface(){clearTimeout(typeTimer);skipType=null;sp.classList.remove('on');state='surface';t0=performance.now()/1000;}
+
+form.addEventListener('submit',e=>{e.preventDefault();release();});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();release();}});
+$('again').addEventListener('click',reset);
+$('back1').addEventListener('click',reset);
+$('enter').addEventListener('click',dive);
+$('back2').addEventListener('click',surface);
+addEventListener('keydown',e=>{
+  if(skipType&&(e.key==='Enter'||e.key===' ')&&!/BUTTON|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();skipType();return;}
+  if(e.key!=='Escape')return;
+  if(state==='shown'||state==='invite'){e.preventDefault();reset();}
+  else if(state==='space'){e.preventDefault();surface();}
+});
+// keep hidden layers out of the tab order
+function syncInert(){form.inert=form.classList.contains('gone');q.inert=!q.classList.contains('on');sp.inert=!sp.classList.contains('on');a1.inert=!a1.classList.contains('on');a2.inert=!a2.classList.contains('on');}
+new MutationObserver(syncInert).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});syncInert();
+// dictation: Claude's dictation inside claude.ai, the browser's own speech recognition elsewhere (e.g. GitHub Pages)
+function webSpeech(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null;const cb={p(){},f(){},s(){}};
+  return {onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+    start(){rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;let why='stopped';
+      rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)cb.f({text:r[0].transcript.trim()});else tmp+=r[0].transcript;}cb.p({text:tmp.trim()});};
+      rec.onerror=e=>{why=/not-allowed|service-not-allowed/.test(e.error)?'not_granted':e.error;};
+      rec.onend=()=>cb.s({state:'idle',reason:why});
+      try{rec.start();}catch(err){return Promise.reject(err);}
+      cb.s({state:'listening'});return Promise.resolve();},
+    stop(){try{rec&&rec.stop();}catch(e){}return Promise.resolve();}};
+}
+(async()=>{
+  let d=null;
+  if(window.claude?.use){try{d=await window.claude.use('dictation');}catch(e){}}
+  if(!d)d=webSpeech();
+  if(!d)return;
+  const mic=$('mic'),micl=$('micl');mic.hidden=false;
+  let base='',on=false;
+  dStop=()=>{if(on)d.stop().catch(()=>{});};
+  const join=(a,b)=>!b?a:!a?b:(/\s$/.test(a)?a+b:a+' '+b);
+  d.onPartial(({text})=>{ta.value=join(base,text);});
+  d.onFinal(({text})=>{base=join(base,text);ta.value=base;});
+  d.onState(({state:st,reason})=>{on=st==='listening';mic.setAttribute('aria-pressed',on);micl.textContent=on?'Stop':'Dictate';
+    hint.textContent=on?'Listening. Speak your troubles, then press Stop.':(reason==='not_granted'?'Microphone access was not allowed, so you can type instead.':'');
+    if(!on){ta.value=base;if(reason==='not_granted')mic.hidden=true;}});
+  mic.addEventListener('click',()=>{
+    if(on){d.stop().catch(()=>{});return;}
+    base=ta.value;
+    d.start().catch(err=>{const r=String(err&&(err.reason||err.code||err.message||err));
+      if(/not_granted|not-allowed/.test(r)){mic.hidden=true;hint.textContent='Microphone access was not allowed, so you can type instead.';}
+      else hint.textContent='Dictation could not start. Try again, or type instead.';});
+  });
+})();
+// background flute
+{
+  const au=$('bgm'),sb=$('snd'),sl=$('sndl');let want=true,fadeT=0;
+  try{want=localStorage.getItem('lif-sound')!=='off';}catch(e){}
+  const paint=()=>{sb.setAttribute('aria-pressed',want);sl.textContent=want?'Sound on':'Sound off';};
+  const fade=(to,ms,after)=>{clearInterval(fadeT);const from=au.volume,t0=performance.now();
+    fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);after&&after();}},50);};
+  const play=()=>{if(!want)return;if(au.paused){au.volume=0;au.play().then(()=>fade(.45,3000)).catch(()=>{});}else fade(.45,800);};
+  sb.addEventListener('click',()=>{want=!want;try{localStorage.setItem('lif-sound',want?'on':'off');}catch(e){}paint();want?play():fade(0,700,()=>au.pause());});
+  const first=e=>{if(e.target===sb||sb.contains(e.target))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);play();};
+  addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+  paint();
+}
+addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(()=>{layout();if(sky)buildBand();},120);});
+
+function backToAsk(){state='ask';p=0;bAlpha=0;B=null;setObstacles([]);ta.value='';form.classList.remove('gone');fo(ta);}
+
+let last=performance.now()/1000;
+function frame(){
+  const now=performance.now()/1000,dt=Math.min(.05,now-last);last=now;
+  const t=now-t0;
+  if(state==='release'){
+    p=ease((t-1)/2.4);
+    if(t>2.6&&bAlpha===0){bAlpha=1;bStart=now;B.cells.forEach(c=>c.g=rk(SET[c.k]));}
+    if(t>5.6&&!typed){typed=true;showQuote();state='shown';}
+  }else if(state==='invite'){
+    p=ease((t-.8)/2);
+    if(t>2.2&&!typed){typed=true;showInvite();}
+  }else if(state==='reset'){
+    bAlpha=bAlpha>0?Math.max(.0001,1-ease(t/1.6)):0;p=Math.min(p,1-ease((t-.6)/1.8));
+    if(t>2.4)backToAsk();
+  }else if(state==='dive'){
+    const k=ease(t/2.6);p=Math.min(p,1-ease(t/1.2));speed=1+k*9;wA=1-k;sA=ease((t-1)/2.2);
+    if(t>3.2){state='space';wA=0;sA=1;speed=1;sp.classList.add('on');fo($('spd'));
+      typeOut(SKYQ,null,$('sq'));}
+  }else if(state==='surface'){
+    sA=1-ease(t/1.6);wA=ease((t-.6)/1.6);
+    if(t>2.2){sA=0;wA=1;backToAsk();}
+  }
+  ctx.globalAlpha=1;ctx.fillStyle='#0b2a1c';ctx.fillRect(0,0,W,H);
+  const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(6,24,15,.55)');gr.addColorStop(.25,'rgba(6,24,15,0)');gr.addColorStop(.85,'rgba(6,24,15,0)');gr.addColorStop(1,'rgba(6,24,15,.5)');
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  if(sA>0){ctx.globalAlpha=sA;ctx.fillStyle='#04140c';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3ead2';drawSpace(now);}
+  // waterfall
+  ctx.fillStyle='#f3ead2';ctx.font=fs+'px "Space Mono", monospace';
+  for(const d of drops){
+    d.y+=d.v*dt*speed;
+    if(d.y-d.len*lh>H){Object.assign(d,mkDrop(d.x,-Math.random()*H*.4));}
+    if(wA<=0)continue;
+    if(Math.random()<.12)d.g[Math.random()*d.len|0]=rk(KEYS);
+    for(let i=0;i<d.len;i++){
+      const y=d.y-i*lh;if(y<-lh||y>H)continue;
+      const x=p>0?bend(d.x,y):d.x;
+      ctx.globalAlpha=wA*d.a*(i===0?1:((1-i/d.len)**1.5)*.8);
+      ctx.fillText(d.g[i],x,y);
+    }
+  }
+  if(bAlpha>0&&B){
+    ctx.font=B.bfs+'px "Space Mono", monospace';
+    const bt=now-bStart;
+    for(const c of B.cells){
+      const lt=bt-c.d;if(lt<0)continue;
+      let a=ALPHA[c.k]*bAlpha,g=c.g;
+      if(lt<.5){g=rk(lt<.25?KEYS:SET[c.k]);a*=lt/.5;}
+      else if(Math.random()<.0015)c.g=g=rk(SET[c.k]);
+      ctx.globalAlpha=a;ctx.fillText(g,c.x,c.y);
+    }
+  }
+  if(parts.length){
+    ctx.font='17px "Space Mono", monospace';
+    for(const o of parts){
+      const lt=t-o.d;let a=1;
+      if(lt>0){o.vy+=reduce?0:760*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;a=reduce?1-lt:1-Math.max(0,lt-.5)/1.3;}
+      o.a=a;if(a<=0)continue;ctx.globalAlpha=a;ctx.fillText(o.ch,o.x,o.y);
+    }
+    parts=parts.filter(o=>o.a>0&&o.y<H+20);
+  }
+  requestAnimationFrame(frame);
+}
+const start=()=>{layout();requestAnimationFrame(frame);};
+(document.fonts?document.fonts.load('16px "Space Mono"').catch(()=>{}):Promise.resolve()).then(start,start);
+}
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
